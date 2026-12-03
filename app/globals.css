@@ -201,3 +201,40 @@
 .directory-catalogue-open{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #dfe3d5;color:#46552e;font-size:12px;font-weight:850}
 .directory-note{margin-top:22px}
 @media(max-width:850px){.directory-catalogue-grid{grid-template-columns:1fr}}
+
+
+/* Undergraduate provider catalogue */
+.ug-provider-catalogue{background:#151a12;color:#f2f3e9;padding:92px max(6vw,24px)}
+.ug-provider-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+.ug-provider-heading h2{font:850 clamp(2.7rem,5vw,4.3rem)/1 Manrope,sans-serif;letter-spacing:-2.8px;margin:16px 0 0}
+.ug-provider-heading h2 em{font-family:Georgia,serif;color:#c2d58a;font-weight:400}
+.ug-provider-heading>p{max-width:560px;color:#b7beaa;font-size:14px;line-height:1.8;margin:0}
+.ug-provider-controls{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(260px,1.4fr) auto;gap:14px;align-items:end;padding:18px;background:#20271c;border:1px solid #3a4530;border-radius:12px}
+.ug-provider-controls label{display:grid;gap:8px;color:#c6cfb4;font-size:12px;font-weight:800}
+.ug-provider-controls select,.ug-provider-search>div{height:46px;background:#11150f;border:1px solid #46513a;border-radius:7px;color:#f2f3e9;padding:0 12px;font:inherit}
+.ug-provider-search>div{display:flex;align-items:center;gap:9px}
+.ug-provider-search input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:#f2f3e9;font:500 13px 'DM Sans',sans-serif}
+.ug-provider-search input::placeholder{color:#8f9a80}
+.ug-provider-count{font-size:12px;font-weight:800;color:#d0e1a2;padding:0 4px 13px;white-space:nowrap}
+.ug-provider-type-pills{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 25px}
+.ug-provider-type-pills button{border:1px solid #45513a;background:#20271c;color:#c4ccb6;border-radius:30px;padding:9px 12px;font:700 11px 'DM Sans',sans-serif;cursor:pointer}
+.ug-provider-type-pills button span{color:#d3e6a2;margin-left:5px}
+.ug-provider-type-pills button.active,.ug-provider-type-pills button:hover{background:#c2d58a;color:#172012;border-color:#c2d58a}
+.ug-provider-type-pills button.active span,.ug-provider-type-pills button:hover span{color:#344323}
+.ug-provider-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.ug-provider-group{background:linear-gradient(145deg,#20271c,#191f16);border:1px solid #39452f;border-radius:13px;padding:20px;min-width:0}
+.ug-provider-group>header{display:flex;gap:12px;align-items:center;padding-bottom:15px;border-bottom:1px solid #ffffff18}
+.ug-provider-group>header>span{width:39px;height:39px;display:grid;place-items:center;background:#303d24;color:#d3e5a0;border-radius:10px}
+.ug-provider-group h3{font:800 16px Manrope,sans-serif;margin:0 0 4px;color:#f1f2e9}
+.ug-provider-group header small{font-size:10px;color:#a6b18f}
+.ug-provider-group ul{list-style:none;padding:0;margin:0;max-height:430px;overflow:auto}
+.ug-provider-group li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid #ffffff12}
+.ug-provider-group li:last-child{border-bottom:0}
+.ug-provider-group li>span{font-size:12px;line-height:1.55;color:#e5e8dc}
+.ug-provider-group li>small{flex:0 0 auto;font-size:9px;line-height:1.4;color:#c7b77d;text-align:right;max-width:120px}
+.ug-provider-warning{display:flex;gap:12px;margin-top:22px;padding:17px;background:#29271b;border:1px solid #615634;border-radius:10px;color:#e0cb8d}
+.ug-provider-warning svg{flex-shrink:0;margin-top:2px}
+.ug-provider-warning p{margin:0;color:#d2c9a7;font-size:11px;line-height:1.8}
+.ug-provider-warning b{color:#f0dda0}
+@media(max-width:800px){.ug-provider-heading{align-items:flex-start;flex-direction:column}.ug-provider-controls{grid-template-columns:1fr 1fr}.ug-provider-count{grid-column:1/-1;padding:0}.ug-provider-groups{grid-template-columns:1fr}}
+@media(max-width:520px){.ug-provider-catalogue{padding:68px 17px}.ug-provider-controls{grid-template-columns:1fr}.ug-provider-count{grid-column:auto}.ug-provider-group{padding:16px}.ug-provider-group li{flex-direction:column;gap:4px}.ug-provider-group li>small{text-align:left;max-width:none}}
