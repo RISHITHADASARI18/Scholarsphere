@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LevelScholarshipListings from "@/components/level-scholarship-listings";
+import UndergraduateProviderCatalogue from "@/components/undergraduate-provider-catalogue";
 import { ArrowLeft, ArrowRight, GraduationCap, Building2, Landmark, HeartHandshake, Search, ShieldCheck, Wallet, Award, FlaskConical, Globe, BriefcaseBusiness } from "lucide-react";
 
 const support = [
@@ -19,6 +20,7 @@ export default function UndergraduateScholarshipsPage(){
    <div className="school-hero-aside"><div className="school-aside-icon"><GraduationCap size={35}/></div><span>UNDERGRADUATE YEARS</span><strong>Invest in the<br/>future you're shaping.</strong><p>Find funding that aligns with your course, goals and eligibility.</p><div className="school-aside-rule"></div><small>DISCOVER · COMPARE · GROW</small></div>
   </section>
   <LevelScholarshipListings level="Undergraduate" />
+  <UndergraduateProviderCatalogue />
   <section className="school-content"><div className="school-section-heading"><div><div className="eyebrow dark-eyebrow">FUNDING ACROSS DISCIPLINES</div><h2>Different degrees.<br/><em>Different pathways.</em></h2></div><p>Undergraduate scholarships may be course-specific, merit-based, need-based or sponsored by companies and institutions. Always check which degree years and colleges are covered.</p></div>
    <div className="school-support-grid">{support.map(({icon:Icon,title,text},i)=><article className="school-support-card" key={title}><span className="school-card-number">0{i+1}</span><span className="school-support-icon"><Icon size={23}/></span><h3>{title}</h3><p>{text}</p></article>)}</div>
   </section>
