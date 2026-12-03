@@ -334,7 +334,6 @@ const aliases:Record<string,string>={"Central Government & National Bodies":"Gov
 export default function UndergraduateProviderCatalogue(){
  const [providerType,setProviderType]=useState("All provider types");
  const [query,setQuery]=useState("");
- const [expanded,setExpanded]=useState(false);
  const filtered=useMemo(()=>groups.filter(g=>(providerType==="All provider types"||g.type===providerType)&&(!query||g.items.some(x=>x.toLowerCase().includes(query.toLowerCase())))),[providerType,query]);
  const total=groups.reduce((n,g)=>n+g.items.length,0);
  return <section className="ug-provider-catalogue" id="provider-catalogue">
