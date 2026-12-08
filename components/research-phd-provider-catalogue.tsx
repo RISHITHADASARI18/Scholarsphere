@@ -245,32 +245,26 @@ export default function ResearchPhdProviderCatalogue() {
     <div className="ug-provider-type-pills">{groups.map(group => <button type="button" key={group.type} className={providerType === group.type ? "active" : ""} onClick={() => setProviderType(providerType === group.type ? "All provider types" : group.type)}>{aliases[group.type]} <span>{group.items.length}</span></button>)}</div>
     <div className="ug-provider-groups">{filtered.flatMap(group => {
       const matches = group.items.filter(item => !query || item.toLowerCase().includes(query.toLowerCase()));
-      return matches.map((name) => {
-        const provider = group.type;
-        const isPostdoc = /post.?doctoral|post.?doc|faculty|emeritus|research associate/i.test(name);
-        const isJrf = /JRF|SRF|NET|BET|BRET/i.test(name);
-        const isOverseas = /overseas|international|fulbright|commonwealth|DAAD|Raman-Charpak|Newton-Bhabha|split-site/i.test(name);
-        const pathway = isPostdoc ? "Postdoctoral / advanced research" : isJrf ? "Research fellowship / JRF-SRF pathway" : isOverseas ? "International research or mobility support" : "Doctoral / research funding lead";
-        const overview = isPostdoc
-          ? "This listing is associated with postdoctoral, faculty-level or advanced research support. It may be intended for researchers who have already completed a PhD or meet an equivalent career-stage requirement."
-          : isJrf
-          ? "This listing is associated with a junior or senior research fellowship route. Selection, subject coverage and continuation from JRF to SRF depend on the provider's current rules."
-          : isOverseas
-          ? "This listing is associated with international research, exchange, split-site study or overseas academic support. Host-country, institution and mobility conditions may apply."
-          : "This listing is a research or doctoral funding lead. The exact award format, eligible research stage and whether it supports a full PhD, a specific project or a shorter research activity must be confirmed in the current official notice.";
+      return matches.map(name => {
+        const details = getOpportunityDetails(name, group.type);
         return <details className="ug-provider-item" key={name}>
-          <summary><span className="ug-provider-item-title">{name}</span><span className="ug-provider-item-action">View details <span aria-hidden="true">＋</span></span></summary>
+          <summary><span className="ug-provider-item-title">{name}</span><span className="ug-provider-item-action">View full details <span aria-hidden="true">＋</span></span></summary>
           <div className="ug-provider-item-details">
-            <p className="ug-provider-item-overview">{overview}</p>
+            <p className="ug-provider-item-overview">{details.summary}</p>
+            <div className="ug-provider-detail-section"><h4>Eligibility criteria</h4><ul>{details.eligibility.map((item,i)=><li key={i}>{item}</li>)}</ul></div>
+            <div className="ug-provider-detail-section"><h4>Documents required</h4><ul>{details.documents.map((item,i)=><li key={i}>{item}</li>)}</ul></div>
+            <div className="ug-provider-detail-section"><h4>Application timeline</h4><ul>{details.timeline.map((item,i)=><li key={i}>{item}</li>)}</ul></div>
             <div className="ug-provider-facts">
-              <div><small>Provider category</small><strong>{provider}</strong></div>
-              <div><small>Funding pathway</small><strong>{pathway}</strong></div>
-              <div><small>Who may be eligible</small><strong>Applicants whose research area, academic qualifications, career stage and host institution match the provider's current call.</strong></div>
-              <div><small>Funding amount &amp; duration</small><strong>Not confirmed in this directory. Check the latest official notification; benefits can vary by award, subject and cycle.</strong></div>
-              <div><small>Application dates</small><strong>Not confirmed. Opening dates and deadlines must be checked in the current call.</strong></div>
-              <div><small>Application route</small><strong>Usually through the named funding body, its official portal, or an eligible university / research institution. Follow the current notice.</strong></div>
+              <div><small>Provider category</small><strong>{group.type}</strong></div>
+              <div><small>Funding / benefits</small><strong>{details.benefits}</strong></div>
+              <div><small>How to apply</small><strong>{details.application}</strong></div>
             </div>
-            <div className="ug-provider-item-foot"><span>STATUS: RESEARCH LEAD · OFFICIAL DETAILS NEED VERIFICATION</span><span>Before applying, confirm eligibility, award value, duration, required documents and deadline directly with the provider.</span></div>
+            <div className="ug-provider-item-foot">
+              <span>STATUS: {details.verified ? "OFFICIAL INFORMATION REVIEWED" : "RESEARCH LEAD · DETAILS NOT YET VERIFIED"}</span>
+              <span>{details.status}</span>
+              {details.sourceUrl && <a href={details.sourceUrl} target="_blank" rel="noopener noreferrer">{details.sourceLabel} ↗</a>}
+              {!details.verified && <p>Before applying, check the programme's official notification for the current eligibility, document checklist, award value and deadline. Details will be updated when an authoritative source is confirmed.</p>}
+            </div>
           </div>
         </details>;
       });
