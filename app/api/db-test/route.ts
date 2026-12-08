@@ -14,10 +14,11 @@ export async function GET() {
     const result = await sql`
       SELECT current_database() AS database_name
     `;
+    const rows = result as Array<{ database_name: string }>;
 
     return Response.json({
       success: true,
-      database: result[0].database_name,
+      database: rows[0]?.database_name ?? null,
       message: "Neon database connected successfully",
     });
   } catch {
