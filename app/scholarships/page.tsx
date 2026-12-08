@@ -7,12 +7,36 @@ import undergraduateSeed from "@/data/scholarships/undergraduate-seed.json";
 import postgraduateSeed from "@/data/scholarships/postgraduate-seed.json";
 import researchSeed from "@/data/scholarships/research-seed.json";
 import additionalCatalogueSeed from "@/data/scholarships/additional-catalogue-seed.json";
+import { getDb } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
 type Props={searchParams:Promise<Record<string,string|undefined>>};
 const allStatesAndUTs=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
 const filters=[["level","Education level",["School","Intermediate","Diploma","Undergraduate","Postgraduate","Research"]],["provider","Provider",["Government","Corporate","Foundations & NGOs","Universities","Industry"]],["state","State",allStatesAndUTs],["type","Scholarship type",["Pure merit","Merit-based","Need-based","Means-cum-merit","Research fellowship","Fee waiver"]],["gender","Gender eligibility",["All","Women","Men"]],["status","Application status",["Open","Opening soon","Closed","Confirm with provider"]]] as const;
-const catalogue=[...new Map([...schoolSeed,...intermediateSeed,...diplomaSeed,...undergraduateSeed,...postgraduateSeed,...researchSeed,...additionalCatalogueSeed].filter(item=>item.published&&item.verificationStatus==="verified").map(item=>[item.slug,item])).values()];
+const staticCatalogue=[...new Map([...schoolSeed,...intermediateSeed,...diplomaSeed,...undergraduateSeed,...postgraduateSeed,...researchSeed,...additionalCatalogueSeed].filter(item=>item.published&&item.verificationStatus==="verified").map(item=>[item.slug,item])).values()];
 export default async function ScholarshipsPage({searchParams}:Props){
  const p=await searchParams;
+ let catalogue: any[] = staticCatalogue;
+ const db=getDb();
+ if(db){
+  try{
+   const rows=await db`
+    SELECT slug,name,provider,provider_type AS "providerType",education_levels AS "educationLevels",
+      grades,states,categories,scholarship_type AS "scholarshipType",summary,benefits,
+      amount_min_inr AS "amountMin",amount_max_inr AS "amountMax",amount_description AS "amountDescription",
+      eligibility,required_documents AS "requiredDocuments",application_process AS "applicationProcess",
+      official_application_url AS "officialApplicationUrl",official_source_url AS "officialSourceUrl",
+      academic_year AS "academicYear",application_status AS "applicationStatus",
+      application_open_date AS "applicationOpenDate",application_deadline AS "applicationDeadline",
+      status_note AS "statusNote",source_last_checked_at AS "sourceLastCheckedAt"
+    FROM scholarships
+    WHERE published=TRUE AND verification_status='verified'
+    ORDER BY name ASC
+   `;
+   const databaseRows=rows as unknown as any[];
+   if(databaseRows.length) catalogue=databaseRows;
+  }catch(error){console.error("Scholarship directory database lookup failed",error);}
+ }
  const active=Object.entries(p).filter(([,v])=>Boolean(v));
  const q=(p.q||"").toLowerCase();
  const filtered=[...new Map(catalogue.map(item=>[item.slug,item])).values()].filter(item=>{
