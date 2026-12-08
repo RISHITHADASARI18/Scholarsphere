@@ -242,3 +242,26 @@
 
 /* Keep primary navigation available while browsing and scrolling. */
 .school-nav,.directory-nav{position:sticky;top:0;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+
+
+/* Research catalogue: one expandable, self-contained card per opportunity. */
+.ug-provider-groups{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:13px}
+.ug-provider-item{min-width:0;background:linear-gradient(145deg,#20271c,#191f16);border:1px solid #39452f;border-radius:13px;color:#f1f2e9;overflow:hidden}
+.ug-provider-item[open]{border-color:#879b5d;box-shadow:0 12px 28px #0003}
+.ug-provider-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px 19px}
+.ug-provider-item summary::-webkit-details-marker{display:none}
+.ug-provider-item-title{font:750 14px/1.55 Manrope,sans-serif;color:#f0f2e8}
+.ug-provider-item-action{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;color:#c9dc99;font-size:11px;font-weight:800}
+.ug-provider-item-action span{width:23px;height:23px;border:1px solid #63764a;border-radius:50%;display:grid;place-items:center;font-size:15px}
+.ug-provider-item[open] .ug-provider-item-action span{transform:rotate(45deg)}
+.ug-provider-item-details{padding:0 19px 18px;border-top:1px solid #ffffff16}
+.ug-provider-item-overview{margin:15px 0;color:#c5cbb9;font-size:13px;line-height:1.75}
+.ug-provider-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ug-provider-facts>div{padding:12px;background:#11160f;border:1px solid #343e2c;border-radius:8px;min-width:0}
+.ug-provider-facts small{display:block;color:#a8b58d;font-size:10px;font-weight:800;margin-bottom:6px}
+.ug-provider-facts strong{display:block;color:#e2e7d8;font-size:11px;font-weight:550;line-height:1.65}
+.ug-provider-item-foot{display:grid;gap:6px;margin-top:12px;padding:11px 12px;background:#29271b;border:1px solid #615634;border-radius:8px}
+.ug-provider-item-foot span:first-child{color:#e6d18e;font-size:9px;font-weight:900;letter-spacing:.06em}
+.ug-provider-item-foot span:last-child{color:#cfc6a5;font-size:10px;line-height:1.65}
+@media(max-width:800px){.ug-provider-groups{grid-template-columns:1fr}}
+@media(max-width:520px){.ug-provider-item summary{padding:15px}.ug-provider-item-details{padding:0 15px 15px}.ug-provider-facts{grid-template-columns:1fr}.ug-provider-item-title{font-size:13px}}
