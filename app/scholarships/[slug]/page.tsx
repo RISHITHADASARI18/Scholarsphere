@@ -35,7 +35,7 @@ export default async function ScholarshipDetailPage({params}:Props) {
     ? record.benefits : null;
   const hasTimelineDates = Boolean(record.applicationOpenDate || deadline);
   return <main className="detail-page scholarship-detail-page">
-    <header className="directory-nav"><Link className="brand" href="/"><span className="brand-mark">✳</span><span>scholar<span className="brand-accent">sphere</span><i>.</i></span></Link><Link href="/school" className="directory-back"><ArrowLeft size={16}/> School scholarships</Link></header>
+    <header className="directory-nav"><Link className="brand" href="/"><span className="brand-mark">✳</span><span>scholar<span className="brand-accent">sphere</span><i>.</i></span></Link><Link href="/" className="directory-back"><ArrowLeft size={16}/> Back to home</Link></header>
     <section className="scholarship-detail-hero">
       <div className="eyebrow dark-eyebrow">{record.verificationStatus==="needs_review"?"RESEARCH LEAD · NOT YET VERIFIED":"SCHOLARSHIP DETAILS"} · {record.academicYear}</div>
       <span className={"school-status status-"+record.applicationStatus}>{record.verificationStatus==="needs_review"?"Research lead · verify with provider":statusLabels[record.applicationStatus] || "Check official provider"}</span>
