@@ -98,14 +98,130 @@ const groups = [
   ]}
 ];
 
-const aliases: Record<string, string> = {
-  "Central Government & National Research Bodies": "Central & national",
-  "State Government Research Fellowships": "State research",
-  "Banks & Financial Institutions": "Banks & finance",
-  "Software, IT & Telecom Companies": "Software & telecom",
-  "Construction, Electrical, Energy & Core Engineering": "Core engineering",
-  "Private Trusts, Foundations & International Bilateral Research Fellowships": "Trusts & international"
+type OpportunityDetails = {
+  verified: boolean;
+  summary: string;
+  eligibility: string[];
+  documents: string[];
+  timeline: string[];
+  benefits: string;
+  application: string;
+  sourceLabel?: string;
+  sourceUrl?: string;
+  status?: string;
 };
+
+const reviewedDetails: Record<string, OpportunityDetails> = {
+  "Prime Minister’s Research Fellows (PMRF)": {
+    verified: true,
+    summary: "A competitive fellowship supporting doctoral research in science and technology at participating PMRF-granting institutes, including IITs and IISc.",
+    eligibility: [
+      "Applicants must meet one of the current PMRF entry routes and be selected for a PhD programme at a PMRF-granting institute.",
+      "The published direct-entry route includes specified science/technology degrees and academic performance requirements; other routes have separate GATE/JRF and institute conditions.",
+      "The exact qualifying degree, institute, CGPA and admission-year rules must be checked in the current PMRF guideline."
+    ],
+    documents: [
+      "Academic transcripts and degree / provisional certificates.",
+      "GATE / NET-JRF / other qualifying score details, where applicable to the entry route.",
+      "PhD admission or application details from the participating institute.",
+      "Research proposal, recommendations and other records requested by the institute / PMRF portal."
+    ],
+    timeline: [
+      "There is no single fixed annual public application date for every applicant; the route is linked to PhD admission and institute nomination / selection.",
+      "Use the current PMRF guideline and the participating institute's admission calendar for the applicable cycle."
+    ],
+    benefits: "The PMRF scheme page describes a fellowship of ₹70,000 per month in years 1–2, ₹75,000 in year 3 and ₹80,000 in years 4–5, plus a research grant of ₹2 lakh per year, subject to the current scheme rules.",
+    application: "Apply through the PMRF route and participating institute process described in the latest guideline. The institute's PhD admission and nomination requirements apply.",
+    sourceLabel: "PMRF official guidelines",
+    sourceUrl: "https://www.pmrf.in/guidelines-new.html",
+    status: "Official scheme information reviewed; check latest guideline for the current admission cycle."
+  },
+  "CSIR-UGC NET Junior Research Fellowship (JRF) & Senior Research Fellowship (SRF)": {
+    verified: true,
+    summary: "A national eligibility examination route for research fellowships in science and technology. Qualifying for NET-JRF is distinct from qualifying only for Assistant Professor or PhD admission.",
+    eligibility: [
+      "For the standard postgraduate route, a Master's degree or equivalent with at least 55% marks is required for General / General-EWS; 50% for specified reserved categories.",
+      "Eligible four-year bachelor's degree holders may also qualify under the current UGC rules; the required aggregate and category relaxation are specified in the current bulletin.",
+      "The JRF upper age limit and relaxations are defined in the current examination bulletin. Subject and category rules apply."
+    ],
+    documents: [
+      "Recent photograph and signature in the prescribed format.",
+      "Valid identity details and category / PwD certificate, if claiming applicable reservation or relaxation.",
+      "Degree / marksheet details and qualifying examination information.",
+      "For fellowship activation, PhD registration / enrolment and host-institute documents are required within the prescribed validity period."
+    ],
+    timeline: [
+      "The examination is generally conducted twice a year; dates are announced in each NTA notification.",
+      "For the December 2026 cycle, registration ran from 7 October to 9 November 2026 (including the notified late-registration window); that registration window is closed.",
+      "The next application window is not confirmed here. Check the NTA CSIR-NET notice archive."
+    ],
+    benefits: "The December 2026 NTA bulletin states ₹37,000 per month for the first two years, with ₹20,000 annual contingency; after assessment and PhD registration, eligible fellows may be upgraded to SRF at ₹42,000 per month. Conditions and tenure limits apply.",
+    application: "Apply online through the NTA Joint CSIR-UGC NET examination portal. Fellowship award and activation are then governed by CSIR-HRDG rules and the host institution process.",
+    sourceLabel: "NTA CSIR-NET portal and current bulletin",
+    sourceUrl: "https://www.nta.gov.in/exams/csir-net/",
+    status: "Official NTA / CSIR guidance reviewed. The December 2026 registration window is closed."
+  },
+  "UGC-NET Junior Research Fellowship (JRF) & SRF": {
+    verified: true,
+    summary: "A UGC fellowship route for NET-JRF-qualified candidates undertaking advanced research leading to a PhD in eligible disciplines. NET qualification alone does not mean every candidate receives a fellowship; the JRF award category is required.",
+    eligibility: [
+      "Must qualify UGC-NET in the JRF category, not merely the Assistant Professor or PhD-admission-only category.",
+      "Must secure admission / registration for PhD at an eligible university or institution within the period specified in the award rules.",
+      "Subject, category, age and qualification requirements are governed by the current UGC-NET information bulletin."
+    ],
+    documents: [
+      "UGC-NET JRF award letter / e-certificate.",
+      "Postgraduate degree certificate and marksheets, or provisional evidence accepted under the current rules.",
+      "PhD admission / registration certificate from the host university.",
+      "Identity, bank and category certificates, where applicable, as requested by UGC and the host institution."
+    ],
+    timeline: [
+      "First apply for the UGC-NET examination during an announced NTA application window.",
+      "After qualifying for JRF, complete PhD admission / registration within the period stated in the current UGC fellowship rules.",
+      "There is no single fixed annual fellowship application deadline separate from the NET and host-institute process."
+    ],
+    benefits: "UGC's published fellowship page lists ₹37,000 per month for JRF (first two years) and ₹42,000 per month for SRF (remaining tenure), with contingency support. Verify the latest UGC rates and applicable scheme conditions.",
+    application: "Apply for UGC-NET through the official NTA portal. After a JRF award, follow UGC and the host institution's fellowship activation process.",
+    sourceLabel: "UGC JRF scheme information",
+    sourceUrl: "https://www.ugc.gov.in/Fellowship/stu_Fellowship1",
+    status: "Official UGC scheme information reviewed; check the current NTA bulletin for the active examination cycle."
+  }
+};
+
+function getOpportunityDetails(name: string, provider: string): OpportunityDetails {
+  const exact = reviewedDetails[name];
+  if (exact) return exact;
+  const isPostdoc = /post.?doctoral|post.?doc|faculty|emeritus|research associate/i.test(name);
+  const isJrf = /JRF|SRF|NET|BET|BRET/i.test(name);
+  const isOverseas = /overseas|international|fulbright|commonwealth|DAAD|Raman-Charpak|Newton-Bhabha|split-site/i.test(name);
+  const pathway = isPostdoc ? "Postdoctoral / advanced research" : isJrf ? "Research fellowship / qualifying-exam route" : isOverseas ? "International research / mobility support" : "Doctoral / research funding lead";
+  return {
+    verified: false,
+    summary: isPostdoc
+      ? "This catalogue entry appears to relate to postdoctoral, faculty-level or advanced research support. It should not be treated as an entry-level PhD fellowship."
+      : isJrf
+      ? "This entry appears to relate to a research fellowship or qualifying-examination route. The exact award, subject coverage and progression rules have not yet been checked against a current official notice."
+      : isOverseas
+      ? "This entry appears to relate to international research, exchange or overseas academic support. Host-country, institution and mobility conditions may apply."
+      : "This is a discovery lead for a possible research or doctoral funding opportunity. The exact award type and whether it funds a full PhD, a project or a shorter research activity have not yet been established from a current official notice.",
+    eligibility: [
+      "Not yet verified from a current official call for this specific programme.",
+      "Likely conditions to check include academic qualification, research subject, career stage, citizenship / residency, age (if applicable) and eligible host institution.",
+      "Do not assume this opportunity is open to all PhD applicants; some listings may be postdoctoral, institutional, subject-specific or discontinued."
+    ],
+    documents: [
+      "The official call's document checklist has not yet been verified for this entry.",
+      "Common research-application records may include academic transcripts, degree certificates, CV, research proposal, references and identity / category evidence where relevant; submit only what the official notice requests."
+    ],
+    timeline: [
+      "A current application opening date and deadline have not yet been verified.",
+      "Some programmes open annually, some follow institute admission cycles, and some are issued only through individual calls. No date is inferred here."
+    ],
+    benefits: "The amount, duration and covered expenses have not yet been verified for this specific programme. No stipend figure is displayed until an official source confirms it.",
+    application: "The official application route has not yet been verified. Use the official-source link only after the programme identity and current call are confirmed.",
+    status: "Research lead — current official eligibility, documents, benefits and dates still need review."
+  };
+}
 
 export default function ResearchPhdProviderCatalogue() {
   const [providerType, setProviderType] = useState("All provider types");
