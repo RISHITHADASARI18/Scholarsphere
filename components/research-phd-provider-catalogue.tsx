@@ -127,13 +127,38 @@ export default function ResearchPhdProviderCatalogue() {
       <span className="ug-provider-count">{total} catalogue entries</span>
     </div>
     <div className="ug-provider-type-pills">{groups.map(group => <button type="button" key={group.type} className={providerType === group.type ? "active" : ""} onClick={() => setProviderType(providerType === group.type ? "All provider types" : group.type)}>{aliases[group.type]} <span>{group.items.length}</span></button>)}</div>
-    <div className="ug-provider-groups">{filtered.map(group => {
+    <div className="ug-provider-groups">{filtered.flatMap(group => {
       const matches = group.items.filter(item => !query || item.toLowerCase().includes(query.toLowerCase()));
-      return <article className="ug-provider-group" key={group.type}>
-        <header><span>{group.type.includes("Government") || group.type.includes("State") ? <Landmark size={18}/> : group.type.includes("Research") ? <FlaskConical size={18}/> : <Building2 size={18}/>}</span><div><h3>{group.type}</h3><small>{matches.length} entries</small></div></header>
-        <ul>{matches.map(name => <li key={name}><span>{name}</span><small>Research lead · verify current programme</small></li>)}</ul>
-      </article>;
+      return matches.map((name) => {
+        const provider = group.type;
+        const isPostdoc = /post.?doctoral|post.?doc|faculty|emeritus|research associate/i.test(name);
+        const isJrf = /JRF|SRF|NET|BET|BRET/i.test(name);
+        const isOverseas = /overseas|international|fulbright|commonwealth|DAAD|Raman-Charpak|Newton-Bhabha|split-site/i.test(name);
+        const pathway = isPostdoc ? "Postdoctoral / advanced research" : isJrf ? "Research fellowship / JRF-SRF pathway" : isOverseas ? "International research or mobility support" : "Doctoral / research funding lead";
+        const overview = isPostdoc
+          ? "This listing is associated with postdoctoral, faculty-level or advanced research support. It may be intended for researchers who have already completed a PhD or meet an equivalent career-stage requirement."
+          : isJrf
+          ? "This listing is associated with a junior or senior research fellowship route. Selection, subject coverage and continuation from JRF to SRF depend on the provider's current rules."
+          : isOverseas
+          ? "This listing is associated with international research, exchange, split-site study or overseas academic support. Host-country, institution and mobility conditions may apply."
+          : "This listing is a research or doctoral funding lead. The exact award format, eligible research stage and whether it supports a full PhD, a specific project or a shorter research activity must be confirmed in the current official notice.";
+        return <details className="ug-provider-item" key={name}>
+          <summary><span className="ug-provider-item-title">{name}</span><span className="ug-provider-item-action">View details <span aria-hidden="true">＋</span></span></summary>
+          <div className="ug-provider-item-details">
+            <p className="ug-provider-item-overview">{overview}</p>
+            <div className="ug-provider-facts">
+              <div><small>Provider category</small><strong>{provider}</strong></div>
+              <div><small>Funding pathway</small><strong>{pathway}</strong></div>
+              <div><small>Who may be eligible</small><strong>Applicants whose research area, academic qualifications, career stage and host institution match the provider's current call.</strong></div>
+              <div><small>Funding amount &amp; duration</small><strong>Not confirmed in this directory. Check the latest official notification; benefits can vary by award, subject and cycle.</strong></div>
+              <div><small>Application dates</small><strong>Not confirmed. Opening dates and deadlines must be checked in the current call.</strong></div>
+              <div><small>Application route</small><strong>Usually through the named funding body, its official portal, or an eligible university / research institution. Follow the current notice.</strong></div>
+            </div>
+            <div className="ug-provider-item-foot"><span>STATUS: RESEARCH LEAD · OFFICIAL DETAILS NEED VERIFICATION</span><span>Before applying, confirm eligibility, award value, duration, required documents and deadline directly with the provider.</span></div>
+          </div>
+        </details>;
+      });
     })}</div>
-    <div className="ug-provider-warning"><ShieldAlert size={19}/><p><b>Important verification note:</b> These {total} names are research leads supplied for the directory, not confirmed active funding calls or guaranteed PhD opportunities. The list intentionally includes doctoral fellowships, JRF/SRF routes, postdoctoral awards, faculty/emeritus fellowships, research grants, travel/exchange programmes and overseas placements; these serve different career stages and are not interchangeable. Some schemes may be renamed, discontinued, restricted to specific subjects, institutions, applicant groups or application cycles, and some entries may need correction against the official provider. Before displaying any as currently open or PhD-eligible, verify the official notice, career stage, eligibility, benefits, dates and application route. Applications must be made through the official provider.</p></div>
+    <div className="ug-provider-warning"><ShieldAlert size={19}/><p><b>Important verification note:</b> These {total} individual entries are research leads, not confirmed active funding calls or guaranteed PhD opportunities. Open any card to see its funding pathway and the key details that still need confirmation. The list intentionally includes doctoral fellowships, JRF/SRF routes, postdoctoral awards, faculty/emeritus fellowships, research grants, travel/exchange programmes and overseas placements; these serve different career stages and are not interchangeable. Some schemes may be renamed, discontinued, restricted to specific subjects, institutions, applicant groups or application cycles, and some entries may need correction against the official provider. Before displaying any as currently open or PhD-eligible, verify the official notice, career stage, eligibility, benefits, dates and application route. Applications must be made through the official provider.</p></div>
   </section>;
 }
