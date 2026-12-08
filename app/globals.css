@@ -238,3 +238,7 @@
 .ug-provider-warning b{color:#f0dda0}
 @media(max-width:800px){.ug-provider-heading{align-items:flex-start;flex-direction:column}.ug-provider-controls{grid-template-columns:1fr 1fr}.ug-provider-count{grid-column:1/-1;padding:0}.ug-provider-groups{grid-template-columns:1fr}}
 @media(max-width:520px){.ug-provider-catalogue{padding:68px 17px}.ug-provider-controls{grid-template-columns:1fr}.ug-provider-count{grid-column:auto}.ug-provider-group{padding:16px}.ug-provider-group li{flex-direction:column;gap:4px}.ug-provider-group li>small{text-align:left;max-width:none}}
+
+
+/* Keep primary navigation available while browsing and scrolling. */
+.school-nav,.directory-nav{position:sticky;top:0;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.12)}
