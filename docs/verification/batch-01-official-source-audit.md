@@ -51,13 +51,24 @@ Other checked official sources:
 A master tracker has been created at:
 https://github.com/RISHITHADASARI18/Scholarsphere/blob/main/docs/verification/master-provider-verification-tracker.csv
 
-It contains all **484 names** extracted from the three existing catalogues:
-- 324 undergraduate
-- 80 postgraduate
-- 80 research & PhD
+The master tracker now contains **487 catalogue rows** after adding three distinct opportunities found on the official National Scholarship Portal (NSP):
+- PM-YASASVI Top Class Education in College for OBC, EBC & DNT Students
+- NEC Merit Scholarship for Students of the North Eastern Region (current portal listing is for renewals)
+- PM Scholarship Scheme for Wards of States/UTs Police Personnel Martyred During Terror/Naxal Attacks
 
-At the time of this correction, **20 entries have been matched to an official-source check or classification review** and the remaining **464 are explicitly marked pending**. This is not a claim that all 484 have been verified.
+The three original catalogue components contained 484 leads (324 undergraduate, 80 postgraduate and 80 research & PhD); the undergraduate directory now has 327 entries. The tracker has **43 rows with some recorded source or classification review** and **444 still pending individual review**. Important: not all 43 are fully verified official opportunities—some are legacy/classification notes or aggregator-discovered leads requiring provider confirmation. This is not a claim that all 487 have been verified.
 
 ## Publication rule
 
 A programme may be shown as a live opportunity only when an official provider or government notice supports the programme identity, education/career stage, eligibility, benefits, current application cycle, dates and application route. If the programme exists but its current intake is not confirmed, mark the intake as “Date not announced” or “Cycle not confirmed”; do not label it “Open”. Keep historical, discontinued, loan, grant, award, travel and postdoctoral items correctly classified rather than presenting every catalogue name as a scholarship.
+
+
+## Additional official NSP discoveries (8 December 2026)
+
+The live NSP AY 2026–27 directory also lists three opportunities added to the undergraduate catalogue and tracker: PM-YASASVI Top Class Education in College for OBC/EBC/DNT students, NEC Merit Scholarship for North Eastern Region students (the displayed current window is for renewals), and the PM Scholarship Scheme for wards of States/UT police personnel martyred during terror/Naxal attacks. The portal displays 31 December 2026 as the student application deadline for these current listings. Verify detailed scheme conditions before matching applicants.
+
+Source: https://scholarships.gov.in/All-Scholarships
+
+## Tracker data-quality note
+
+The master CSV had four rows with malformed quoting around commas in category names. Those rows have been repaired so the file consistently contains seven columns. Continue to validate CSV structure when adding batches.
