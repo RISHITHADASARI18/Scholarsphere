@@ -15,6 +15,9 @@ UGC Single Girl Child Scholarship (Indira Gandhi)
 Post-Matric Scholarship for SC Students (MoSJE)
 Post-Matric Scholarship for ST Students (MoTA)
 PM-YASASVI Post-Matric Scholarship for OBC, EBC & DNT Students
+PM-YASASVI Top Class Education in College for OBC, EBC & DNT Students
+NEC Merit Scholarship for Students of North Eastern Region
+PM Scholarship Scheme for Wards of States/UTs Police Personnel Martyred During Terror/Naxal Attacks
 Post-Matric Scholarship for Minorities (MoMA)
 Merit-cum-Means Scholarship for Professional and Technical Courses (MoMA)
 Top Class Education Scheme for SC Students
