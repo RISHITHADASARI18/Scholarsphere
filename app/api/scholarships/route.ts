@@ -68,7 +68,20 @@ export async function GET(request: NextRequest) {
       LIMIT ${limit}
     `;
     const typedRows = rows as unknown as Record<string, unknown>[];
-    return NextResponse.json({ count: typedRows.length, academicYear: "2026-27", scholarships: typedRows });
+    // Neon may be configured before the first catalogue import. Do not let an empty
+    // database hide the approved, bundled catalogue while setup is being completed.
+    if (typedRows.length > 0) {
+      return NextResponse.json({ count: typedRows.length, academicYear: "2026-27", scholarships: typedRows });
+    }
+    const fallback = publicCatalogue.filter((item) =>
+      item.educationLevels.includes(level) &&
+      (!q || (item.name + " " + item.provider + " " + item.summary).toLowerCase().includes(q)) &&
+      (!state || item.states.some((s) => s.toLowerCase() === "all india" || s.toLowerCase() === state.toLowerCase())) &&
+      (!grade || item.grades.includes(grade)) &&
+      (!category || item.categories.includes(category)) &&
+      (!status || item.applicationStatus === status)
+    ).slice(0, limit).map((item) => ({ ...item, sourceLastCheckedAt: item.sourceLastChecked }));
+    return NextResponse.json({ count: fallback.length, academicYear: "2026-27", scholarships: fallback });
   } catch (error) {
     console.error("Scholarship directory query failed", error);
     return NextResponse.json({ error: "DATABASE_QUERY_FAILED" }, { status: 500 });
