@@ -11,6 +11,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "DATABASE_NOT_CONFIGURED", message: "Provider submissions are temporarily unavailable." }, { status: 503 });
   }
 
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (contentLength > 12000) {
+    return NextResponse.json({ error: "PAYLOAD_TOO_LARGE", message: "Submission is too large." }, { status: 413 });
+  }
+
   try {
     const body = await request.json();
     const organisationName = String(body.organisationName ?? "").trim();
