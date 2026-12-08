@@ -83,7 +83,16 @@ export async function GET(request: NextRequest) {
     ).slice(0, limit).map((item) => ({ ...item, sourceLastCheckedAt: item.sourceLastChecked }));
     return NextResponse.json({ count: fallback.length, academicYear: "2026-27", scholarships: fallback });
   } catch (error) {
-    console.error("Scholarship directory query failed", error);
-    return NextResponse.json({ error: "DATABASE_QUERY_FAILED" }, { status: 500 });
+    // Keep the public directory available if Neon is configured but temporarily unavailable.
+    console.error("Scholarship directory query failed; serving bundled catalogue", error);
+    const fallback = publicCatalogue.filter((item) =>
+      item.educationLevels.includes(level) &&
+      (!q || (item.name + " " + item.provider + " " + item.summary).toLowerCase().includes(q)) &&
+      (!state || item.states.some((s) => s.toLowerCase() === "all india" || s.toLowerCase() === state.toLowerCase())) &&
+      (!grade || item.grades.includes(grade)) &&
+      (!category || item.categories.includes(category)) &&
+      (!status || item.applicationStatus === status)
+    ).slice(0, limit).map((item) => ({ ...item, sourceLastCheckedAt: item.sourceLastChecked }));
+    return NextResponse.json({ count: fallback.length, academicYear: "2026-27", scholarships: fallback, source: "bundled_catalogue_fallback" });
   }
 }
