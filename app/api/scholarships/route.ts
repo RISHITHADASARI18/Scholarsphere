@@ -11,41 +11,33 @@ import additionalCatalogueSeed from "@/data/scholarships/additional-catalogue-se
 export const dynamic = "force-dynamic";
 
 const allowedLevels = new Set(["School", "Intermediate", "Diploma", "Undergraduate", "Postgraduate", "Research"]);
+const catalogue = [...schoolSeed, ...intermediateSeed, ...diplomaSeed, ...undergraduateSeed, ...postgraduateSeed, ...researchSeed, ...additionalCatalogueSeed];
+const publicCatalogue = [...new Map(catalogue.filter((item) => item.published && item.verificationStatus === "verified").map((item) => [item.slug, item])).values()];
 
 export async function GET(request: NextRequest) {
-  const db = getDb();
-  if (!db) {
-    const level = request.nextUrl.searchParams.get("level") || "School";
-    const source = level === "School" ? schoolSeed : level === "Intermediate" ? intermediateSeed : level === "Diploma" ? diplomaSeed : level === "Undergraduate" ? undergraduateSeed : level === "Postgraduate" ? postgraduateSeed : level === "Research" ? researchSeed : null;
-    if (!source) {
-      return NextResponse.json({ error: "DATABASE_NOT_CONFIGURED", message: "This education-level catalogue is being connected. Verified seed catalogues are currently available for all education levels." }, { status: 503 });
-    }
-    const p = request.nextUrl.searchParams;
-    const q = (p.get("q") || "").toLowerCase();
-    const state = p.get("state") || "";
-    const grade = p.get("grade") || "";
-    const category = p.get("category") || "";
-    const combinedSource = [...source, ...additionalCatalogueSeed.filter((item) => item.educationLevels.includes(level))];
-    const uniqueSource = [...new Map(combinedSource.map((item) => [item.slug, item])).values()];
-    const filtered = uniqueSource.filter((item) =>
-      (!q || (item.name + " " + item.provider + " " + item.summary).toLowerCase().includes(q)) &&
-      (!state || item.states.includes("All India") || item.states.includes(state)) &&
-      (!grade || item.grades.includes(grade)) &&
-      (!category || item.categories.includes(category))
-    ).map((item) => ({ ...item, sourceLastCheckedAt: item.sourceLastChecked }));
-    return NextResponse.json({ count: filtered.length, academicYear: "2026-27", scholarships: filtered });
-  }
-
   const params = request.nextUrl.searchParams;
   const level = params.get("level") || "School";
   if (!allowedLevels.has(level)) return NextResponse.json({ error: "INVALID_LEVEL" }, { status: 400 });
 
-  const q = (params.get("q") || "").trim().slice(0, 120);
+  const q = (params.get("q") || "").trim().slice(0, 120).toLowerCase();
   const state = (params.get("state") || "").trim().slice(0, 80);
   const grade = (params.get("grade") || "").trim().slice(0, 30);
   const category = (params.get("category") || "").trim().slice(0, 60);
   const status = (params.get("status") || "").trim().slice(0, 30);
-  const limit = Math.min(Math.max(Number(params.get("limit") || 50), 1), 100);
+  const limit = Math.min(Math.max(Number(params.get("limit") || 100), 1), 100);
+  const db = getDb();
+
+  if (!db) {
+    const filtered = publicCatalogue.filter((item) =>
+      item.educationLevels.includes(level) &&
+      (!q || (item.name + " " + item.provider + " " + item.summary).toLowerCase().includes(q)) &&
+      (!state || item.states.some((s) => s.toLowerCase() === "all india" || s.toLowerCase() === state.toLowerCase())) &&
+      (!grade || item.grades.includes(grade)) &&
+      (!category || item.categories.includes(category)) &&
+      (!status || item.applicationStatus === status)
+    ).slice(0, limit).map((item) => ({ ...item, sourceLastCheckedAt: item.sourceLastChecked }));
+    return NextResponse.json({ count: filtered.length, academicYear: "2026-27", scholarships: filtered });
+  }
 
   try {
     const rows = await db`
