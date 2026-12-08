@@ -1,6 +1,7 @@
 import Link from "next/link";
 import LevelScholarshipListings from "@/components/level-scholarship-listings";
 import PostgraduateProviderCatalogue from "@/components/postgraduate-provider-catalogue";
+import ResearchPhdProviderCatalogue from "@/components/research-phd-provider-catalogue";
 import { ArrowLeft, ArrowRight, BookOpen, GraduationCap, Landmark, HeartHandshake, Search, ShieldCheck, Wallet, Award, Users } from "lucide-react";
 
 const supportTypes = [
@@ -30,6 +31,7 @@ export default function PostgraduatePage() {
     </section>
     <LevelScholarshipListings level="Postgraduate" />
     <PostgraduateProviderCatalogue />
+    <ResearchPhdProviderCatalogue />
     <section className="school-content">
       <div className="school-section-heading"><div><div className="eyebrow dark-eyebrow">FUNDING FOR YOUR NEXT DEGREE</div><h2>Make space for<br/><em>what’s next.</em></h2></div><p>Postgraduate funding can come from government programmes, universities, research institutions, companies and independent foundations. Each opportunity has its own rules.</p></div>
       <div className="school-support-grid">{supportTypes.map(({icon:Icon,title,text},i)=><article className="school-support-card" key={title}><span className="school-card-number">0{i+1}</span><span className="school-support-icon"><Icon size={23}/></span><h3>{title}</h3><p>{text}</p></article>)}</div>
