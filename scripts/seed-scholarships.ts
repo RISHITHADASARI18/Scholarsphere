@@ -93,7 +93,7 @@ async function main() {
 
     const sourceResult = await sql`
       INSERT INTO scholarship_sources (scholarship_id, source_name, source_url, source_type, checked_at, notes)
-      SELECT s.id, ${record.provider}, ${record.officialSourceUrl}, 'official_provider_page',
+      SELECT s.id, ${record.provider}, ${record.officialSourceUrl},\n             CASE WHEN ${record.officialSourceUrl} ILIKE '%india.gov.in%' THEN 'discovery_reference' ELSE 'official_provider_page' END,
              ${record.sourceLastChecked}, ${record.statusNote ?? null}
       FROM scholarships s
       WHERE s.slug = ${record.slug}
