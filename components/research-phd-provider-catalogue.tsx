@@ -242,7 +242,7 @@ export default function ResearchPhdProviderCatalogue() {
       <label className="ug-provider-search"><span>Search programme or organisation</span><div><Search size={17}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search fellowship, bank, company, research grant…"/></div></label>
       <span className="ug-provider-count">{total} catalogue entries</span>
     </div>
-    <div className="ug-provider-type-pills">{groups.map(group => <button type="button" key={group.type} className={providerType === group.type ? "active" : ""} onClick={() => setProviderType(providerType === group.type ? "All provider types" : group.type)}>{aliases[group.type]} <span>{group.items.length}</span></button>)}</div>
+    <div className="ug-provider-type-pills">{groups.map(group => <button type="button" key={group.type} className={providerType === group.type ? "active" : ""} onClick={() => setProviderType(providerType === group.type ? "All provider types" : group.type)}>{group.type} <span>{group.items.length}</span></button>)}</div>
     <div className="ug-provider-groups">{filtered.flatMap(group => {
       const matches = group.items.filter(item => !query || item.toLowerCase().includes(query.toLowerCase()));
       return matches.map(name => {
