@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "db:seed:school": "tsx scripts/seed-school-scholarships.ts",
-    "db:seed:all": "tsx scripts/seed-school-scholarships.ts"
+    "db:seed:all": "tsx scripts/seed-scholarships.ts"
   },
   "dependencies": {
     "next": "^15.5.0",
