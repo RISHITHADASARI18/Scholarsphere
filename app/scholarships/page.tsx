@@ -10,7 +10,7 @@ import additionalCatalogueSeed from "@/data/scholarships/additional-catalogue-se
 type Props={searchParams:Promise<Record<string,string|undefined>>};
 const allStatesAndUTs=["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisgarh","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
 const filters=[["level","Education level",["School","Intermediate","Diploma","Undergraduate","Postgraduate","Research"]],["provider","Provider",["Government","Corporate","Foundations & NGOs","Universities","Industry"]],["state","State",allStatesAndUTs],["type","Scholarship type",["Pure merit","Merit-based","Need-based","Means-cum-merit","Research fellowship","Fee waiver"]],["gender","Gender eligibility",["All","Women","Men"]],["status","Application status",["Open","Opening soon","Closed","Confirm with provider"]]] as const;
-const catalogue=[...schoolSeed,...intermediateSeed,...diplomaSeed,...undergraduateSeed,...postgraduateSeed,...researchSeed,...additionalCatalogueSeed];
+const catalogue=[...new Map([...schoolSeed,...intermediateSeed,...diplomaSeed,...undergraduateSeed,...postgraduateSeed,...researchSeed,...additionalCatalogueSeed].filter(item=>item.published&&item.verificationStatus==="verified").map(item=>[item.slug,item])).values()];
 export default async function ScholarshipsPage({searchParams}:Props){
  const p=await searchParams;
  const active=Object.entries(p).filter(([,v])=>Boolean(v));
