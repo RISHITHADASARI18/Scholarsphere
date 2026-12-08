@@ -1,1 +1,53 @@
-"use client";import {useState} from "react";import Link from "next/link";import {ArrowLeft,ArrowRight,Building2,ShieldCheck} from "lucide-react";export default function ProviderPage(){const [sent,setSent]=useState(false);return <main className="form-page"><header className="directory-nav"><Link className="brand" href="/"><span className="brand-mark">✳</span><span>scholar<span className="brand-accent">sphere</span><i>.</i></span></Link><Link href="/" className="directory-back"><ArrowLeft size={16}/> Home</Link></header><section className="form-hero"><div className="eyebrow dark-eyebrow"><Building2 size={14}/> FOR SCHOLARSHIP PROVIDERS</div><h1>Put your opportunity<br/><em>within reach.</em></h1><p>Universities, companies, government bodies and foundations can share scholarship information for review.</p></section>{sent?<div className="submission-notice"><h2>Thanks for sharing the details.</h2><p>This frontend preview does not transmit or store submissions yet. The review workflow will be connected with the backend.</p><button onClick={()=>setSent(false)} className="filter-submit">Submit another</button></div>:<form className="finder-form" onSubmit={e=>{e.preventDefault();setSent(true)}}><div className="form-grid"><label>Organisation name<input required placeholder="Official organisation name"/></label><label>Contact person<input required placeholder="Full name"/></label><label>Official contact email<input type="email" required placeholder="name@organisation.org"/></label><label>Organisation type<select required defaultValue=""><option value="" disabled>Select type</option>{["Government","Corporate","University","Foundation / NGO","Industry body","Other"].map(x=><option key={x}>{x}</option>)}</select></label><label>Scholarship / programme name<input required placeholder="Programme title"/></label><label>Official programme URL<input type="url" required placeholder="https://..."/></label><label className="form-wide">Short description<textarea required rows={4} placeholder="Who is this opportunity intended for?"/></label></div><button className="form-submit">Review submission <ArrowRight size={17}/></button><p className="form-small">Frontend preview only: submissions are not saved or sent until the backend review workflow is implemented.</p></form>}<div className="form-trust"><ShieldCheck size={18}/> Listings are reviewed before publication. Student applications and documents are not collected.</div></main>}
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Building2, ShieldCheck } from "lucide-react";
+
+export default function ProviderPage() {
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError("");
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const payload = Object.fromEntries(data.entries());
+    try {
+      const response = await fetch("/api/providers/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || "We could not submit the programme.");
+      setSent(true);
+      form.reset();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Submission failed. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <main className="form-page">
+    <header className="directory-nav"><Link className="brand" href="/"><span className="brand-mark">✳</span><span>scholar<span className="brand-accent">sphere</span><i>.</i></span></Link><Link href="/" className="directory-back"><ArrowLeft size={16}/> Home</Link></header>
+    <section className="form-hero"><div className="eyebrow dark-eyebrow"><Building2 size={14}/> FOR SCHOLARSHIP PROVIDERS</div><h1>Put your opportunity<br/><em>within reach.</em></h1><p>Universities, companies, government bodies and foundations can share scholarship information for review.</p></section>
+    {sent ? <div className="submission-notice"><h2>Thanks for sharing the details.</h2><p>Your programme suggestion has been received and is awaiting review. It will not appear in the public directory until it has been checked and approved.</p><button onClick={() => setSent(false)} className="filter-submit">Submit another</button></div> : <form className="finder-form" onSubmit={submit}>
+      <div className="form-grid">
+        <label>Organisation name<input name="organisationName" required maxLength={180} placeholder="Official organisation name"/></label>
+        <label>Contact person<input name="contactPerson" required maxLength={120} placeholder="Full name"/></label>
+        <label>Official contact email<input name="officialEmail" type="email" required maxLength={254} placeholder="name@organisation.org"/></label>
+        <label>Scholarship / programme name<input name="programmeName" required maxLength={180} placeholder="Programme title"/></label>
+        <label className="form-wide">Official programme URL<input name="officialProgrammeUrl" type="url" required maxLength={2048} placeholder="https://..."/></label>
+        <label className="form-wide">Short description<textarea name="description" required maxLength={2000} rows={4} placeholder="Who is this opportunity intended for?"/></label>
+      </div>
+      {error && <p role="alert" className="form-small">{error}</p>}
+      <button className="form-submit" disabled={busy}>{busy ? "Submitting…" : "Submit for review"} <ArrowRight size={17}/></button>
+      <p className="form-small">Submissions are stored for review only. Do not include student documents or sensitive personal information.</p>
+    </form>}
+    <div className="form-trust"><ShieldCheck size={18}/> Listings are reviewed before publication. Student applications and documents are not collected.</div>
+  </main>;
+}
