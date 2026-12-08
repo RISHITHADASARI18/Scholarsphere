@@ -15,7 +15,7 @@ const catalogue = [...schoolSeed, ...intermediateSeed, ...diplomaSeed, ...underg
 // is the public directory source. Never let an empty/stale database blank the site.
 const publicCatalogue = [...new Map(
   catalogue
-    .filter((item) => item.published === true && item.verificationStatus === "verified")
+    .filter((item) => (item.published === true && item.verificationStatus === "verified") || (item.verificationStatus === "needs_review" && (additionalCatalogueSeed as any[]).some((lead) => lead.slug === item.slug)))
     .map((item) => [item.slug, item])
 ).values()];
 
@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
     const searchable = [item.name, item.provider, item.summary].join(" ").toLowerCase();
     return item.educationLevels.includes(level) &&
       (!q || searchable.includes(q)) &&
-      (!state || item.states.some((value) => value.toLowerCase() === "all india" || value.toLowerCase() === state)) &&
+      (!state || item.states.some((value) => value.trim().toLowerCase() === "all india" || value.trim().toLowerCase() === state)) &&
       (!grade || item.grades.some((value) => value.toLowerCase() === grade)) &&
       (!category || item.categories.some((value) => value.toLowerCase() === category)) &&
       (!status || item.applicationStatus.toLowerCase() === status);
@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
   return NextResponse.json({
     count: scholarships.length,
     academicYear: "2026-27",
-    source: "bundled_verified_catalogue",
+    source: "bundled_catalogue_verified_plus_research_leads",
     scholarships
   }, {
     headers: { "Cache-Control": "no-store, max-age=0" }
