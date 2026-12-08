@@ -27,6 +27,13 @@ export default async function ScholarshipDetailPage({params}:Props) {
   const eligibility=record.eligibility && typeof record.eligibility==="object" ? Object.entries(record.eligibility) : [];
   const checked=record.sourceLastChecked || record.sourceLastCheckedAt;
   const deadline=record.applicationDeadline;
+  const formatAmount = (value: unknown) => typeof value === "number" ? new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(value) : null;
+  const amountRange = formatAmount(record.amountMin) && formatAmount(record.amountMax)
+    ? (record.amountMin === record.amountMax ? formatAmount(record.amountMin) : `${formatAmount(record.amountMin)} – ${formatAmount(record.amountMax)}`)
+    : formatAmount(record.amountMin) || formatAmount(record.amountMax);
+  const benefitText = typeof record.benefits === "string" && !/award amount, fee coverage and renewal terms vary/i.test(record.benefits)
+    ? record.benefits : null;
+  const hasTimelineDates = Boolean(record.applicationOpenDate || deadline);
   return <main className="detail-page scholarship-detail-page">
     <header className="directory-nav"><Link className="brand" href="/"><span className="brand-mark">✳</span><span>scholar<span className="brand-accent">sphere</span><i>.</i></span></Link><Link href="/school" className="directory-back"><ArrowLeft size={16}/> School scholarships</Link></header>
     <section className="scholarship-detail-hero">
@@ -34,7 +41,7 @@ export default async function ScholarshipDetailPage({params}:Props) {
       <span className={"school-status status-"+record.applicationStatus}>{record.verificationStatus==="needs_review"?"Research lead · verify with provider":statusLabels[record.applicationStatus] || "Check official provider"}</span>
       <div className="scholarship-detail-brand"><span className="school-provider-logo"><img src={providerLogo} alt={record.provider+" logo"}/></span><div><h1>{record.name}</h1><p className="scholarship-detail-provider">{record.provider}</p></div></div>
       <p className="scholarship-detail-summary">{record.summary}</p>
-      {record.benefits && <div className="scholarship-detail-benefit"><span>FINANCIAL SUPPORT</span><strong>{record.benefits}</strong></div>}
+      <div className="scholarship-detail-benefit"><span>AWARD AMOUNT / FINANCIAL SUPPORT</span><strong>{amountRange || benefitText || "Amount not specified in the available official information. Check the provider notice."}</strong>{amountRange && benefitText && <small>{benefitText}</small>}</div>
       <div className="scholarship-detail-pills">{(record.grades||[]).map((grade:string)=><span key={grade}>{grade}</span>)}{(record.states||[]).slice(0,3).map((state:string)=><span key={state}>{state}</span>)}</div>
       <div className="scholarship-detail-actions"><a className="directory-cta" href={record.officialApplicationUrl||record.officialSourceUrl} target="_blank" rel="noreferrer">Open official source / application route <ArrowUpRight size={16}/></a><a className="scholarship-source-link" href={record.officialSourceUrl} target="_blank" rel="noreferrer">Open official information source <ArrowUpRight size={15}/></a></div>
     </section>
@@ -45,7 +52,7 @@ export default async function ScholarshipDetailPage({params}:Props) {
         <article className="scholarship-detail-panel"><h2><GraduationCap size={20}/> How to apply</h2><p>{record.applicationProcess || "Follow the current instructions on the official provider portal."}</p><a className="scholarship-source-link" href={record.officialApplicationUrl||record.officialSourceUrl} target="_blank" rel="noreferrer">Continue on the official website <ArrowUpRight size={15}/></a></article>
       </div>
       <aside className="scholarship-detail-side">
-        <div className="scholarship-detail-panel"><h3><CalendarDays size={18}/> Application timeline</h3><p><b>Status</b><span>{statusLabels[record.applicationStatus]||"Confirm with provider"}</span></p>{record.applicationOpenDate&&<p><b>Opens</b><span>{String(record.applicationOpenDate).slice(0,10)}</span></p>}{deadline&&<p><b>Student deadline</b><span>{String(deadline).slice(0,10)}</span></p>}{record.statusNote&&<div className="detail-status-note">{record.statusNote}</div>}</div>
+        <div className="scholarship-detail-panel"><h3><CalendarDays size={18}/> Application timeline</h3><p><b>Status</b><span>{statusLabels[record.applicationStatus]||"Confirm with provider"}</span></p>{record.applicationOpenDate&&<p><b>Opens</b><span>{String(record.applicationOpenDate).slice(0,10)}</span></p>}{deadline&&<p><b>Student deadline</b><span>{String(deadline).slice(0,10)}</span></p>}{!hasTimelineDates&&<p><b>Dates</b><span>Not announced / not confirmed for this cycle</span></p>}{record.statusNote&&<div className="detail-status-note">{record.statusNote}</div>}<p className="detail-small-note">Application dates can change. Confirm the current cycle dates on the official provider website before applying.</p></div>
         <div className="scholarship-detail-panel"><h3><ShieldCheck size={18}/> Source & verification</h3><p><b>Provider</b><span>{record.provider}</span></p><p><b>Academic year</b><span>{record.academicYear}</span></p><p><b>Last checked</b><span>{checked ? String(checked).slice(0,10) : "Not recorded"}</span></p><a className="scholarship-source-link" href={record.officialSourceUrl} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={15}/></a></div>
       </aside>
     </section>
