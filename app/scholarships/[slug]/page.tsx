@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CalendarDays, CheckCircle2, FileText, GraduationCap, ShieldCheck } from "lucide-react";
-import { getDb } from "@/lib/db";
 import schoolSeed from "@/data/scholarships/school-seed.json";
 import intermediateSeed from "@/data/scholarships/intermediate-seed.json";
 import diplomaSeed from "@/data/scholarships/diploma-seed.json";
@@ -21,29 +20,7 @@ function displayValue(value: unknown) {
 }
 export default async function ScholarshipDetailPage({params}:Props) {
   const {slug}=await params;
-  let record: Record<string, any> | undefined;
-  const db=getDb();
-  if(db) {
-    try {
-      const rows=await db`
-        SELECT slug,name,provider,provider_type AS "providerType",education_levels AS "educationLevels",
-          grades,states,categories,scholarship_type AS "scholarshipType",summary,benefits,
-          amount_min_inr AS "amountMin",amount_max_inr AS "amountMax",amount_description AS "amountDescription",
-          eligibility,required_documents AS "requiredDocuments",application_process AS "applicationProcess",
-          official_application_url AS "officialApplicationUrl",official_source_url AS "officialSourceUrl",
-          academic_year AS "academicYear",application_status AS "applicationStatus",
-          application_open_date AS "applicationOpenDate",application_deadline AS "applicationDeadline",
-          status_note AS "statusNote",source_last_checked_at AS "sourceLastChecked"
-        FROM scholarships
-        WHERE slug=${slug} AND published=TRUE AND verification_status='verified'
-        LIMIT 1
-      `;
-      record=(rows as unknown as Record<string,any>[])[0];
-    } catch(error) {
-      console.error("Scholarship detail lookup failed",error);
-    }
-  }
-  if(!record) record=([...schoolSeed,...intermediateSeed,...diplomaSeed,...undergraduateSeed,...postgraduateSeed,...researchSeed,...additionalCatalogueSeed]).find(item=>item.slug===slug && item.published && item.verificationStatus==="verified") as unknown as Record<string,any> | undefined;
+  const record=([...schoolSeed,...intermediateSeed,...diplomaSeed,...undergraduateSeed,...postgraduateSeed,...researchSeed,...additionalCatalogueSeed]).find(item=>item.slug===slug && ((item.published && item.verificationStatus==="verified") || item.verificationStatus==="needs_review")) as unknown as Record<string,any> | undefined;
   if(!record) return <main className="detail-page"><header className="directory-nav"><Link className="brand" href="/"><span className="brand-mark">✳</span><span>scholar<span className="brand-accent">sphere</span><i>.</i></span></Link><Link href="/scholarships" className="directory-back"><ArrowLeft size={16}/> Directory</Link></header><section className="detail-empty"><div className="empty-icon"><GraduationCap size={27}/></div><div className="eyebrow dark-eyebrow">SCHOLARSHIP INFORMATION</div><h1>Details are not<br/><em>published yet.</em></h1><p>We couldn’t find a published, verified record for “{slug.replaceAll("-"," ")}”. We do not display guessed eligibility rules, amounts or deadlines.</p><Link className="directory-cta" href="/school">Explore school scholarships</Link></section></main>;
   const providerDomain = /CBSE/i.test(record.provider) ? "cbse.gov.in" : /HDFC/i.test(record.provider) ? "hdfcbank.com" : /Tribal Affairs/i.test(record.provider) ? "tribal.nic.in" : /Social Justice/i.test(record.provider) ? "socialjustice.gov.in" : /Disabilities/i.test(record.provider) ? "depwd.gov.in" : /Labour/i.test(record.provider) ? "labour.gov.in" : /Telangana/i.test(record.provider) ? "telangana.gov.in" : /Education/i.test(record.provider) ? "education.gov.in" : new URL(record.officialSourceUrl).hostname;
   const providerLogo = `https://www.google.com/s2/favicons?domain=${providerDomain}&sz=128`;
@@ -53,8 +30,8 @@ export default async function ScholarshipDetailPage({params}:Props) {
   return <main className="detail-page scholarship-detail-page">
     <header className="directory-nav"><Link className="brand" href="/"><span className="brand-mark">✳</span><span>scholar<span className="brand-accent">sphere</span><i>.</i></span></Link><Link href="/school" className="directory-back"><ArrowLeft size={16}/> School scholarships</Link></header>
     <section className="scholarship-detail-hero">
-      <div className="eyebrow dark-eyebrow">SCHOLARSHIP DETAILS · {record.academicYear}</div>
-      <span className={"school-status status-"+record.applicationStatus}>{statusLabels[record.applicationStatus] || "Check official provider"}</span>
+      <div className="eyebrow dark-eyebrow">{record.verificationStatus==="needs_review"?"RESEARCH LEAD · NOT YET VERIFIED":"SCHOLARSHIP DETAILS"} · {record.academicYear}</div>
+      <span className={"school-status status-"+record.applicationStatus}>{record.verificationStatus==="needs_review"?"Research lead · verify with provider":statusLabels[record.applicationStatus] || "Check official provider"}</span>
       <div className="scholarship-detail-brand"><span className="school-provider-logo"><img src={providerLogo} alt={record.provider+" logo"}/></span><div><h1>{record.name}</h1><p className="scholarship-detail-provider">{record.provider}</p></div></div>
       <p className="scholarship-detail-summary">{record.summary}</p>
       {record.benefits && <div className="scholarship-detail-benefit"><span>FINANCIAL SUPPORT</span><strong>{record.benefits}</strong></div>}
