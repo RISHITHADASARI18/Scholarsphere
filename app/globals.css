@@ -87,17 +87,17 @@
 .scholarship-detail-panel h2 svg,.scholarship-detail-panel h3 svg{color:#75894b;flex-shrink:0}
 .scholarship-detail-panel dl{margin:0}
 .scholarship-detail-panel dl>div{display:grid;grid-template-columns:minmax(130px,.7fr) 1.3fr;gap:15px;padding:13px 0;border-top:1px solid #eeede7}
-.scholarship-detail-panel dt{font-size:11px;font-weight:800;color:#69715d}
-.scholarship-detail-panel dd,.scholarship-detail-panel>p{margin:0;font-size:12px;line-height:1.75;color:#555d4e;overflow-wrap:anywhere}
+.scholarship-detail-panel dt{font-size:13px;font-weight:800;color:#171a13}
+.scholarship-detail-panel dd,.scholarship-detail-panel>p{margin:0;font-size:14px;line-height:1.8;color:#171a13;overflow-wrap:anywhere}
 .scholarship-detail-panel ul{padding-left:19px;margin:0}
-.scholarship-detail-panel li{font-size:12px;line-height:1.8;color:#555d4e;padding:3px 0}
+.scholarship-detail-panel li{font-size:14px;line-height:1.85;color:#171a13;padding:4px 0}
 .scholarship-detail-panel .scholarship-source-link{margin-top:18px}
 .scholarship-detail-side .scholarship-detail-panel h3{font-size:15px}
 .scholarship-detail-side .scholarship-detail-panel>p{display:grid;gap:5px;margin:13px 0}
-.scholarship-detail-side .scholarship-detail-panel>p b{font-size:10px;color:#737b68}
-.scholarship-detail-side .scholarship-detail-panel>p span{font-size:11px}
-.detail-status-note{background:#f7f3e7;padding:12px;border-radius:8px;font-size:11px;line-height:1.7;color:#71603c;margin-top:15px}
-.detail-small-note{font-size:10px!important;line-height:1.7!important;color:#818477!important;margin-top:17px!important}
+.scholarship-detail-side .scholarship-detail-panel>p b{font-size:12px;color:#24281e}
+.scholarship-detail-side .scholarship-detail-panel>p span{font-size:13px;color:#171a13}
+.detail-status-note{background:#f7f3e7;padding:14px;border-radius:8px;font-size:13px;line-height:1.75;color:#282719;margin-top:15px}
+.detail-small-note{font-size:12px!important;line-height:1.75!important;color:#414438!important;margin-top:17px!important}
 .scholarship-detail-disclaimer{max-width:1080px;width:calc(100% - 48px);margin:0 auto 75px;background:#e6e9dc;border:1px solid #d6ddc9;padding:18px;display:flex;gap:12px;color:#71834a}
 .scholarship-detail-disclaimer svg{flex-shrink:0}
 .scholarship-detail-disclaimer p{font-size:11px;line-height:1.75;color:#606a53;margin:0}
@@ -276,3 +276,7 @@
 .ug-provider-item-foot a{color:#d7e9a7;font-size:11px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .ug-provider-item-foot p{margin:2px 0 0;color:#d3c9a6;font-size:10px;line-height:1.65}
 .ug-provider-item-foot span:first-child{line-height:1.5}
+
+/* Scholarship detail readability and explicit unavailable-data states */
+.scholarship-detail-panel h2,.scholarship-detail-panel h3{color:#11130f}
+.detail-data-unavailable{padding:14px 16px;background:#f2f1e9;border-left:3px solid #879653;border-radius:5px;font-size:14px!important;line-height:1.8!important;color:#171a13!important}
