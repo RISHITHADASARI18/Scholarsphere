@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CalendarDays, FileText, GraduationCap, ShieldCheck, Wallet, ClipboardList } from "lucide-react";
 import { getOpportunityDetails, researchGroups } from "@/components/research-phd-provider-catalogue";
 
@@ -7,10 +9,11 @@ function makeSlug(name: string) {
   return name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-export default async function ResearchOpportunityDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default function ResearchOpportunityDetailPage() {
+  const params = useParams<{ slug: string }>();
+  const slug = params.slug;
   const match = researchGroups.flatMap(group => group.items.map(name => ({ name, group }))).find(item => makeSlug(item.name) === slug);
-  if (!match) notFound();
+  if (!match) return <main className="detail-page scholarship-detail-page research-detail-page"><header className="directory-nav"><Link className="brand" href="/"><span className="brand-mark">✳</span><span>scholar<span className="brand-accent">sphere</span><i>.</i></span></Link><Link href="/research" className="directory-back"><ArrowLeft size={16}/> Back to Research &amp; PhD</Link></header><section className="detail-empty"><h1>Opportunity not found.</h1><p>This research listing may have changed or is no longer available.</p><Link className="directory-cta" href="/research">Return to Research &amp; PhD</Link></section></main>;
 
   const details = getOpportunityDetails(match.name, match.group.type);
   return <main className="detail-page scholarship-detail-page research-detail-page">
