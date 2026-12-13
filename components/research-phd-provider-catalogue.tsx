@@ -249,10 +249,10 @@ export default function ResearchPhdProviderCatalogue() {
         const details = getOpportunityDetails(name, group.type);
         return <details className="research-opportunity-card" key={name}>
           <summary>
-            <div className="research-opportunity-card-top"><span className={details.verified ? "research-opportunity-status verified" : "research-opportunity-status pending"}>{details.verified ? "Official information reviewed" : "Research lead · pending review"}</span><span className="research-opportunity-category">{group.type}</span></div>
-            <span className="research-opportunity-title">{name}</span>
-            <span className="research-opportunity-summary">{details.summary}</span>
-            <span className="research-opportunity-action">View full details <span aria-hidden="true">＋</span></span>
+            <div className="school-listing-card-top"><span className={"school-status " + (details.verified ? "status-open" : "status-verify_on_provider")}>{details.verified ? "Official information reviewed" : "Research lead · pending review"}</span><span className="school-year">Research / PhD</span></div>
+            <div className="school-card-identity"><span className="school-provider-logo research-provider-mark"><FlaskConical size={21}/></span><div><h3>{name}</h3><p className="school-listing-provider">{group.type}</p></div></div>
+            <p className="school-listing-summary">{details.summary}</p>
+            <span className="school-card-open">View full details <span aria-hidden="true">＋</span></span>
           </summary>
           <div className="ug-provider-item-details">
             <p className="ug-provider-item-overview">{details.summary}</p>
