@@ -247,8 +247,13 @@ export default function ResearchPhdProviderCatalogue() {
       const matches = group.items.filter(item => !query || item.toLowerCase().includes(query.toLowerCase()));
       return matches.map(name => {
         const details = getOpportunityDetails(name, group.type);
-        return <details className="ug-provider-item" key={name}>
-          <summary><span className="ug-provider-item-title">{name}</span><span className="ug-provider-item-action">View full details <span aria-hidden="true">＋</span></span></summary>
+        return <details className="research-opportunity-card" key={name}>
+          <summary>
+            <div className="research-opportunity-card-top"><span className={details.verified ? "research-opportunity-status verified" : "research-opportunity-status pending"}>{details.verified ? "Official information reviewed" : "Research lead · pending review"}</span><span className="research-opportunity-category">{group.type}</span></div>
+            <span className="research-opportunity-title">{name}</span>
+            <span className="research-opportunity-summary">{details.summary}</span>
+            <span className="research-opportunity-action">View full details <span aria-hidden="true">＋</span></span>
+          </summary>
           <div className="ug-provider-item-details">
             <p className="ug-provider-item-overview">{details.summary}</p>
             <div className="ug-provider-detail-section"><h4>Eligibility criteria</h4><ul>{details.eligibility.map((item,i)=><li key={i}>{item}</li>)}</ul></div>
