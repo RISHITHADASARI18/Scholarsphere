@@ -411,3 +411,36 @@
  .research-opportunity-card .school-listing-summary{font-size:14px!important}
  .research-opportunity-card .ug-provider-detail-section li{font-size:13px!important}
 }
+
+
+/* Final Research & PhD visual alignment: same page background, card surface and typography as the other scholarship sections. */
+.ug-provider-catalogue{background:#10130f!important;color:#f2f2e9!important;padding:96px max(6vw,24px)!important}
+.ug-provider-heading h2{color:#f4f3eb!important}
+.ug-provider-heading h2 em{color:#c2d58a!important}
+.ug-provider-heading>p{color:#aab09f!important;font-size:14px!important;line-height:1.75!important}
+.ug-provider-controls label,.ug-provider-controls label>span{color:#c3c9b8!important}
+.ug-provider-controls input,.ug-provider-controls select,.ug-provider-controls label>div{background:#11150f!important;border-color:#3b4433!important;color:#f2f3e9!important}
+.ug-provider-controls input::placeholder{color:#89917e!important}
+.ug-provider-count{color:#d4e1b2!important}
+.ug-provider-type-pills button{background:#191e17!important;border-color:#45513a!important;color:#d4ddc8!important;font-size:12px!important;font-weight:800!important}
+.ug-provider-type-pills button.active,.ug-provider-type-pills button:hover{background:#c2d58a!important;color:#172012!important}
+.ug-provider-groups:has(.research-opportunity-card){background:transparent!important}
+.research-opportunity-card.school-listing-card{height:100%;background:linear-gradient(145deg,#1d241a 0%,#171d14 100%)!important;border:1px solid #3a4630!important;color:#f3f5eb!important;padding:27px 30px!important}
+.research-opportunity-card.school-listing-card h3{color:#f5f6ef!important;font-size:clamp(21px,1.7vw,25px)!important;font-weight:900!important}
+.research-opportunity-card .school-listing-provider{color:#bdc7ad!important}
+.research-opportunity-card .school-listing-summary{color:#e0e5d8!important}
+.research-opportunity-card .school-card-open{color:#d8e9a7!important;font-size:14px!important;font-weight:900!important}
+.research-opportunity-card .school-card-bottom{border-top:1px solid #ffffff20!important;padding-top:16px!important;margin-top:auto!important}
+.research-detail-page{background:#10130f!important;color:#f2f2e9!important;min-height:100vh}
+.research-detail-page .scholarship-detail-hero{background:#10130f!important;color:#f2f2e9!important}
+.research-detail-page .scholarship-detail-hero h1{color:#f4f3eb!important}
+.research-detail-page .scholarship-detail-summary{color:#d0d7c5!important}
+.research-detail-page .scholarship-detail-content{color:#f2f2e9!important}
+.research-detail-page .scholarship-detail-panel{background:#191e17!important;border:1px solid #39452f!important;color:#e5e9dd!important}
+.research-detail-page .scholarship-detail-panel h2,.research-detail-page .scholarship-detail-panel h3{color:#d8e9a7!important}
+.research-detail-page .scholarship-detail-panel p,.research-detail-page .scholarship-detail-panel li{color:#e0e5d8!important;font-size:15px!important;line-height:1.75!important}
+.research-detail-page .scholarship-detail-benefit{background:#1b2317!important;border-color:#596a40!important}
+.research-detail-page .scholarship-detail-benefit span{color:#c2d58a!important}
+.research-detail-page .scholarship-detail-benefit strong{color:#f2f3e9!important}
+.research-detail-page .scholarship-detail-disclaimer{background:#1b2317!important;color:#d0d7c5!important}
+@media(max-width:700px){.ug-provider-catalogue{padding:68px 17px!important}.research-opportunity-card.school-listing-card{padding:21px!important}}
