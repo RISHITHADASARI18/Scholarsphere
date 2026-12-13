@@ -271,21 +271,37 @@
       "Need-based"
     ],
     "scholarshipType": "Merit-cum-need",
-    "summary": "For 2026–27, the programme supports first-year regular full-time undergraduate students in any stream, with household income below ₹15 lakh and an award of up to ₹2 lakh over the degree. The 2026–27 application window is closed.",
-    "benefits": "Up to ₹2 lakh over the duration of the undergraduate degree; current 2026–27 applications are closed.",
+    "summary": "Merit-cum-means scholarship for first-year undergraduate students in any regular full-time degree stream, with financial support up to ₹2 lakh over the degree and a mandatory aptitude test.",
+    "benefits": "Up to ₹2,00,000 over the duration of the undergraduate degree. Up to 5,000 scholars are selected annually.",
     "eligibility": {
-      "details": "Eligibility depends on the current provider notification, course, institution, academic record and applicable financial or regional criteria. Confirm directly with the official provider."
+      "nationality": "Resident Indian citizen.",
+      "academic": "Passed Class 12 with at least 60%.",
+      "study": "Enrolled in the first year of a regular full-time undergraduate degree in academic year 2026–27, in any stream.",
+      "income": "Household income below ₹15 lakh; preference is given to applicants from households below ₹2.5 lakh.",
+      "institution": "Regular full-time degree course; check the current programme FAQ for institute/course restrictions.",
+      "selection": "Mandatory online aptitude test; selection considers aptitude score, academic record and personal information.",
+      "exclusions": "Students already in year 2 or higher, non-regular/online/distance/hybrid modes, and specified two-year or six-year UG programmes are excluded."
     },
-    "requiredDocuments": [],
-    "applicationProcess": "Read the current official provider notification and follow its application instructions. ScholarSphere is an information directory and does not collect applications or documents.",
+    "requiredDocuments": [
+      "Passport-size photograph",
+      "Permanent-address proof",
+      "Class 10 marksheet",
+      "Class 12 marksheet",
+      "Current college bonafide/enrolment certificate showing student name, institution, degree programme and year",
+      "Family income proof issued by the relevant authority",
+      "Official disability certificate, if applicable",
+      "Other supporting documents requested in the current application portal"
+    ],
+    "applicationProcess": "Complete the online application, upload supporting documents and take the mandatory 60-minute aptitude test. Applications are evaluated using aptitude performance, academic record and personal information.",
     "officialApplicationUrl": "https://scholarships.reliancefoundation.org/UG_Scholarship.aspx",
     "officialSourceUrl": "https://scholarships.reliancefoundation.org/UG_Scholarship.aspx",
     "academicYear": "2026-27",
     "applicationStatus": "closed",
-    "statusNote": "The official 2026–27 programme page states applications are closed. Check the portal for the next cycle. Catalogue quality check: scheme-specific eligibility or document information is incomplete; do not treat this entry as fully verified until the official current-cycle notice is checked.",
+    "statusNote": "The official 2026–27 programme page states that applications are closed. The page confirms eligibility and award value; the supporting-document checklist is based on the programme FAQ and should be checked against the next live application form.",
     "sourceLastChecked": "2026-12-13",
     "verificationStatus": "needs_review",
-    "published": true
+    "published": true,
+    "applicationOpenDate": "2026-08-14"
   },
   {
     "slug": "jsw-umeed-scholarship",
