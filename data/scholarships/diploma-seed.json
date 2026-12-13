@@ -327,9 +327,9 @@
     "officialSourceUrl": "https://app.sitaramjindalfoundation.org/Student/FAQ",
     "academicYear": "2026-27",
     "applicationStatus": "verify_on_provider",
-    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying.",
-    "sourceLastChecked": "2026-11-27",
-    "verificationStatus": "verified",
+    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying. Catalogue quality check: scheme-specific eligibility or document information is incomplete; do not treat this entry as fully verified until the official current-cycle notice is checked.",
+    "sourceLastChecked": "2026-12-13",
+    "verificationStatus": "needs_review",
     "published": true
   },
   {
@@ -362,9 +362,9 @@
     "officialSourceUrl": "https://azimpremjifoundation.org/what-we-do/education/azim-premji-scholarship/",
     "academicYear": "2026-27",
     "applicationStatus": "verify_on_provider",
-    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying.",
-    "sourceLastChecked": "2026-11-27",
-    "verificationStatus": "verified",
+    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying. Catalogue quality check: scheme-specific eligibility or document information is incomplete; do not treat this entry as fully verified until the official current-cycle notice is checked.",
+    "sourceLastChecked": "2026-12-13",
+    "verificationStatus": "needs_review",
     "published": true
   }
 ]
