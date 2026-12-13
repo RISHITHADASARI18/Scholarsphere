@@ -18,21 +18,45 @@
       "Need-based"
     ],
     "scholarshipType": "Merit-cum-need",
-    "summary": "For 2026–27, supports first-year full-time postgraduate students in selected future-ready disciplines including engineering, technology, energy and life sciences, with awards up to ₹6 lakh. The 2026–27 application window is closed.",
-    "benefits": "Up to ₹6 lakh over the postgraduate programme; 2026–27 applications are closed.",
+    "summary": "Merit-based award for first-year full-time postgraduate students in selected future-ready engineering, technology, energy and life-science programmes.",
+    "benefits": "Up to ₹6,00,000 over the duration of the degree. 80% is released at the start of each academic year for tuition/direct academic expenses; the remaining 20% may be claimed for eligible professional-development expenses.",
     "eligibility": {
-      "details": "Eligibility depends on the current provider notification, course, institution, academic record and applicable financial or regional criteria. Confirm directly with the official provider."
+      "nationality": "Resident Indian citizen.",
+      "study": "Currently enrolled in the first year of a regular full-time postgraduate degree in India.",
+      "eligibleFields": [
+        "Artificial Intelligence",
+        "Computer Science",
+        "Mathematics and Computing",
+        "Electrical/Electronics Engineering",
+        "Mechanical Engineering",
+        "Chemical Engineering",
+        "Renewable and New Energy",
+        "Materials Science and Engineering",
+        "Life Sciences"
+      ],
+      "academicCriteria": "GATE 2026 score of 550–1,000 OR undergraduate CGPA of at least 7.5 (or equivalent percentage normalised to CGPA).",
+      "exclusions": "Second-year PG students, integrated MTech/PhD, and online, distance, part-time or non-regular programmes are not eligible. Programme must appear in the official eligible-programme list."
     },
-    "requiredDocuments": [],
-    "applicationProcess": "Read the current official provider notification and follow its application instructions. ScholarSphere is an information directory and does not collect applications or documents.",
+    "requiredDocuments": [
+      "Personal and academic details",
+      "Two reference letters (one academic and one character/leadership)",
+      "Personal statement and statement of purpose",
+      "Proof of current full-time PG enrolment",
+      "Undergraduate marksheets/degree records",
+      "GATE 2026 scorecard if using GATE eligibility",
+      "Other supporting documents requested in the official application portal"
+    ],
+    "applicationProcess": "Complete the official eligibility questionnaire, submit the online application with two reference letters and essays, take the mandatory 60-minute/60-question aptitude test, and attend a virtual interview if shortlisted.",
     "officialApplicationUrl": "https://scholarships.reliancefoundation.org/PG_Scholarship.aspx",
     "officialSourceUrl": "https://scholarships.reliancefoundation.org/PG_Scholarship.aspx",
     "academicYear": "2026-27",
     "applicationStatus": "closed",
-    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying.",
-    "sourceLastChecked": "2026-11-27",
+    "statusNote": "The official 2026–27 application deadline was 5 October 2026. The current official programme page says applications are closed.",
+    "sourceLastChecked": "2026-12-13",
     "verificationStatus": "verified",
-    "published": true
+    "published": true,
+    "applicationOpenDate": "2026-08-14",
+    "applicationDeadline": "2026-10-05"
   },
   {
     "slug": "kc-mahindra-scholarship",
@@ -64,9 +88,9 @@
     "officialSourceUrl": "https://www.kcmet.org/",
     "academicYear": "2026-27",
     "applicationStatus": "verify_on_provider",
-    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying.",
-    "sourceLastChecked": "2026-11-27",
-    "verificationStatus": "verified",
+    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying. Catalogue quality check: scheme-specific eligibility or document information is incomplete; do not treat this entry as fully verified until the official current-cycle notice is checked.",
+    "sourceLastChecked": "2026-12-13",
+    "verificationStatus": "needs_review",
     "published": true
   },
   {
@@ -99,9 +123,9 @@
     "officialSourceUrl": "https://www.larsentoubro.com/",
     "academicYear": "2026-27",
     "applicationStatus": "verify_on_provider",
-    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying.",
-    "sourceLastChecked": "2026-11-27",
-    "verificationStatus": "verified",
+    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying. Catalogue quality check: scheme-specific eligibility or document information is incomplete; do not treat this entry as fully verified until the official current-cycle notice is checked.",
+    "sourceLastChecked": "2026-12-13",
+    "verificationStatus": "needs_review",
     "published": true
   },
   {
@@ -134,9 +158,9 @@
     "officialSourceUrl": "https://app.sitaramjindalfoundation.org/Student/FAQ",
     "academicYear": "2026-27",
     "applicationStatus": "verify_on_provider",
-    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying.",
-    "sourceLastChecked": "2026-11-27",
-    "verificationStatus": "verified",
+    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying. Catalogue quality check: scheme-specific eligibility or document information is incomplete; do not treat this entry as fully verified until the official current-cycle notice is checked.",
+    "sourceLastChecked": "2026-12-13",
+    "verificationStatus": "needs_review",
     "published": true
   },
   {
@@ -169,9 +193,9 @@
     "officialSourceUrl": "https://telanganaepass.cgg.gov.in/OverseasLinks.jsp",
     "academicYear": "2026-27",
     "applicationStatus": "verify_on_provider",
-    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying.",
-    "sourceLastChecked": "2026-11-27",
-    "verificationStatus": "verified",
+    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying. Catalogue quality check: scheme-specific eligibility or document information is incomplete; do not treat this entry as fully verified until the official current-cycle notice is checked.",
+    "sourceLastChecked": "2026-12-13",
+    "verificationStatus": "needs_review",
     "published": true
   },
   {
@@ -204,9 +228,9 @@
     "officialSourceUrl": "https://svmcm.wbhed.gov.in/",
     "academicYear": "2026-27",
     "applicationStatus": "verify_on_provider",
-    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying.",
-    "sourceLastChecked": "2026-11-27",
-    "verificationStatus": "verified",
+    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying. Catalogue quality check: scheme-specific eligibility or document information is incomplete; do not treat this entry as fully verified until the official current-cycle notice is checked.",
+    "sourceLastChecked": "2026-12-13",
+    "verificationStatus": "needs_review",
     "published": true
   },
   {
@@ -245,9 +269,9 @@
     "officialSourceUrl": "https://www.federal.bank.in/",
     "academicYear": "2026-27",
     "applicationStatus": "verify_on_provider",
-    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying.",
-    "sourceLastChecked": "2026-11-27",
-    "verificationStatus": "verified",
+    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying. Catalogue quality check: scheme-specific eligibility or document information is incomplete; do not treat this entry as fully verified until the official current-cycle notice is checked.",
+    "sourceLastChecked": "2026-12-13",
+    "verificationStatus": "needs_review",
     "published": true
   }
 ]
