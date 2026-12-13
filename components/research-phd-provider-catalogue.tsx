@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Building2, Landmark, Search, ShieldAlert, FlaskConical } from "lucide-react";
 
-const groups = [
+export const researchGroups = [
   { type: "Central Government & National Research Bodies", items: [
     "Prime Minister’s Research Fellows (PMRF)",
     "Prime Minister’s Fellowship for Doctoral Research (ANRF-CII Industry-Academia)",
@@ -98,7 +98,7 @@ const groups = [
   ]}
 ];
 
-type OpportunityDetails = {
+export type OpportunityDetails = {
   verified: boolean;
   summary: string;
   eligibility: string[];
@@ -188,7 +188,7 @@ const reviewedDetails: Record<string, OpportunityDetails> = {
   }
 };
 
-function getOpportunityDetails(name: string, provider: string): OpportunityDetails {
+export function getOpportunityDetails(name: string, provider: string): OpportunityDetails {
   const exact = reviewedDetails[name];
   if (exact) return exact;
   const isPostdoc = /post.?doctoral|post.?doc|faculty|emeritus|research associate/i.test(name);
@@ -226,11 +226,11 @@ function getOpportunityDetails(name: string, provider: string): OpportunityDetai
 export default function ResearchPhdProviderCatalogue() {
   const [providerType, setProviderType] = useState("All provider types");
   const [query, setQuery] = useState("");
-  const filtered = useMemo(() => groups.filter(group =>
+  const filtered = useMemo(() => researchGroups.filter(group =>
     (providerType === "All provider types" || group.type === providerType) &&
     (!query || group.items.some(item => item.toLowerCase().includes(query.toLowerCase())))
   ), [providerType, query]);
-  const total = groups.reduce((count, group) => count + group.items.length, 0);
+  const total = researchGroups.reduce((count, group) => count + group.items.length, 0);
 
   return <section className="ug-provider-catalogue" id="research-phd-provider-catalogue">
     <div className="ug-provider-heading">
@@ -238,40 +238,24 @@ export default function ResearchPhdProviderCatalogue() {
       <p>Explore doctoral, research, fellowship, postdoctoral and international research-funding leads. Filter by provider type or search for a programme or organisation.</p>
     </div>
     <div className="ug-provider-controls">
-      <label><span>Provider type</span><select value={providerType} onChange={event => setProviderType(event.target.value)}><option>All provider types</option>{groups.map(group => <option key={group.type}>{group.type}</option>)}</select></label>
+      <label><span>Provider type</span><select value={providerType} onChange={event => setProviderType(event.target.value)}><option>All provider types</option>{researchGroups.map(group => <option key={group.type}>{group.type}</option>)}</select></label>
       <label className="ug-provider-search"><span>Search programme or organisation</span><div><Search size={17}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search fellowship, bank, company, research grant…"/></div></label>
       <span className="ug-provider-count">{total} catalogue entries</span>
     </div>
-    <div className="ug-provider-type-pills">{groups.map(group => <button type="button" key={group.type} className={providerType === group.type ? "active" : ""} onClick={() => setProviderType(providerType === group.type ? "All provider types" : group.type)}>{group.type} <span>{group.items.length}</span></button>)}</div>
+    <div className="ug-provider-type-pills">{researchGroups.map(group => <button type="button" key={group.type} className={providerType === group.type ? "active" : ""} onClick={() => setProviderType(providerType === group.type ? "All provider types" : group.type)}>{group.type} <span>{group.items.length}</span></button>)}</div>
     <div className="ug-provider-groups">{filtered.flatMap(group => {
       const matches = group.items.filter(item => !query || item.toLowerCase().includes(query.toLowerCase()));
       return matches.map(name => {
         const details = getOpportunityDetails(name, group.type);
-        return <details className="research-opportunity-card" key={name}>
-          <summary>
+        const slug = name.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        return <a className="school-listing-card-link" href={"/research/" + slug} key={name} aria-label={"View full details for " + name}>
+          <article className="school-listing-card research-opportunity-card">
             <div className="school-listing-card-top"><span className={"school-status " + (details.verified ? "status-open" : "status-verify_on_provider")}>{details.verified ? "Official information reviewed" : "Research lead · pending review"}</span><span className="school-year">Research / PhD</span></div>
             <div className="school-card-identity"><span className="school-provider-logo research-provider-mark"><FlaskConical size={21}/></span><div><h3>{name}</h3><p className="school-listing-provider">{group.type}</p></div></div>
             <p className="school-listing-summary">{details.summary}</p>
-            <span className="school-card-open">View full details <span aria-hidden="true">＋</span></span>
-          </summary>
-          <div className="ug-provider-item-details">
-            <p className="ug-provider-item-overview">{details.summary}</p>
-            <div className="ug-provider-detail-section"><h4>Eligibility criteria</h4><ul>{details.eligibility.map((item,i)=><li key={i}>{item}</li>)}</ul></div>
-            <div className="ug-provider-detail-section"><h4>Documents required</h4><ul>{details.documents.map((item,i)=><li key={i}>{item}</li>)}</ul></div>
-            <div className="ug-provider-detail-section"><h4>Application timeline</h4><ul>{details.timeline.map((item,i)=><li key={i}>{item}</li>)}</ul></div>
-            <div className="ug-provider-facts">
-              <div><small>Provider category</small><strong>{group.type}</strong></div>
-              <div><small>Funding / benefits</small><strong>{details.benefits}</strong></div>
-              <div><small>How to apply</small><strong>{details.application}</strong></div>
-            </div>
-            <div className="ug-provider-item-foot">
-              <span>STATUS: {details.verified ? "OFFICIAL INFORMATION REVIEWED" : "RESEARCH LEAD · DETAILS NOT YET VERIFIED"}</span>
-              <span>{details.status}</span>
-              {details.sourceUrl && <a href={details.sourceUrl} target="_blank" rel="noopener noreferrer">{details.sourceLabel} ↗</a>}
-              {!details.verified && <p>Before applying, check the programme's official notification for the current eligibility, document checklist, award value and deadline. Details will be updated when an authoritative source is confirmed.</p>}
-            </div>
-          </div>
-        </details>;
+            <div className="school-card-bottom"><span className="school-card-open">Explore opportunity <span aria-hidden="true">↗</span></span></div>
+          </article>
+        </a>;
       });
     })}</div>
     <div className="ug-provider-warning"><ShieldAlert size={19}/><p><b>Important verification note:</b> These {total} individual entries are research leads, not confirmed active funding calls or guaranteed PhD opportunities. Open any card to see its funding pathway and the key details that still need confirmation. The list intentionally includes doctoral fellowships, JRF/SRF routes, postdoctoral awards, faculty/emeritus fellowships, research grants, travel/exchange programmes and overseas placements; these serve different career stages and are not interchangeable. Some schemes may be renamed, discontinued, restricted to specific subjects, institutions, applicant groups or application cycles, and some entries may need correction against the official provider. Before displaying any as currently open or PhD-eligible, verify the official notice, career stage, eligibility, benefits, dates and application route. Applications must be made through the official provider.</p></div>
