@@ -1025,21 +1025,40 @@
       "Need-based"
     ],
     "scholarshipType": "Merit-cum-need",
-    "summary": "The Foundation's published terms include eligible graduation students in general, medical and engineering fields. Age, family-income, institution and course conditions apply.",
-    "benefits": "Award amount, fee coverage and renewal terms vary by programme and academic year. Check the current official provider notification.",
+    "summary": "Need-based scholarship support for eligible students in diploma and higher-education courses across India. Applications are accepted throughout the academic year, subject to the Foundation's course-wise norms.",
+    "benefits": "Award amount is determined by the Foundation's predefined course-wise eligibility criteria; the public FAQ does not state one fixed amount for all applicants.",
     "eligibility": {
-      "details": "Eligibility depends on the current provider notification, course, institution, academic record and applicable financial or regional criteria. Confirm directly with the official provider."
+      "nationality": "Students from across India.",
+      "courses": [
+        "Diploma",
+        "Graduation",
+        "Post-Graduation"
+      ],
+      "ageLimit": "Maximum age 30 years, as stated in the Foundation's published terms.",
+      "familyIncome": "Annual family income up to ₹4 lakh for salaried families and up to ₹2.5 lakh for other families.",
+      "institution": "Government and government-aided institutions, and private institutions that do not charge exorbitant fees.",
+      "academic": "Must meet the Foundation's course-wise academic norms; final-year students are not eligible.",
+      "applicationLimit": "A student may apply only once during the entire duration of the course."
     },
-    "requiredDocuments": [],
-    "applicationProcess": "Read the current official provider notification and follow its application instructions. ScholarSphere is an information directory and does not collect applications or documents.",
-    "officialApplicationUrl": "https://app.sitaramjindalfoundation.org/Student/FAQ",
+    "requiredDocuments": [
+      "Latest examination marksheet, sealed and signed by the Principal/Lecturer",
+      "Class 10 marksheet",
+      "Date-of-birth proof if the Class 10 marksheet does not show date of birth",
+      "Government-certified family income document",
+      "For PUC and ITI applicants: income certificate or BPL card",
+      "Completed application form and institution-certified supporting annexures as requested by the Foundation"
+    ],
+    "applicationProcess": "Apply through the Foundation's online scholarship portal. After initial acceptance, print the application, obtain institution seal/signature, attach supporting documents, upload the signed set and follow instructions for hard-copy verification if requested.",
+    "officialApplicationUrl": "https://app.sitaramjindalfoundation.org/",
     "officialSourceUrl": "https://app.sitaramjindalfoundation.org/Student/FAQ",
     "academicYear": "2026-27",
-    "applicationStatus": "verify_on_provider",
-    "statusNote": "The programme name was included in the requested catalogue. Current-cycle dates, eligibility and award details must be confirmed on the official provider website before applying. Catalogue quality check: scheme-specific eligibility or document information is incomplete; do not treat this entry as fully verified until the official current-cycle notice is checked.",
+    "applicationStatus": "open",
+    "statusNote": "The Foundation's current FAQ says there is no fixed deadline and applications may be submitted throughout the academic year. Award amounts and course-wise marks requirements are determined under its eligibility norms.",
     "sourceLastChecked": "2026-12-13",
-    "verificationStatus": "needs_review",
-    "published": true
+    "verificationStatus": "verified",
+    "published": true,
+    "applicationOpenDate": null,
+    "applicationDeadline": null
   },
   {
     "slug": "tata-capital-pankh-ug",
