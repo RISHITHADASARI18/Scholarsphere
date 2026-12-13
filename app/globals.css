@@ -312,3 +312,35 @@
 .research-opportunity-card .ug-provider-item-foot a{color:#485c37}
 @media(max-width:800px){.ug-provider-groups:has(.research-opportunity-card){grid-template-columns:1fr}}
 @media(max-width:520px){.research-opportunity-card summary{padding:17px}.research-opportunity-title{font-size:17px}.research-opportunity-card .ug-provider-item-details{padding:15px 17px 17px}}
+
+
+/* Match Research & PhD opportunity cards to the School / Undergraduate scholarship-card layout. */
+.ug-provider-groups:has(.research-opportunity-card){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.research-opportunity-card{min-width:0;background:#fff;border:1px solid #e7e4db;border-radius:15px;padding:23px;display:flex;flex-direction:column;color:#25291f;overflow:hidden}
+.research-opportunity-card[open]{border-color:#aab596;box-shadow:0 8px 22px rgba(0,0,0,.07)}
+.research-opportunity-card>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:13px;padding:0}
+.research-opportunity-card>summary::-webkit-details-marker{display:none}
+.research-opportunity-card .school-listing-card-top{width:100%}
+.research-opportunity-card .school-card-identity{display:flex;align-items:center;gap:13px}
+.research-provider-mark{flex:0 0 44px;height:44px;background:#edf0e7;color:#52623d;border-radius:11px;display:grid;place-items:center}
+.research-opportunity-card .school-card-identity>div{min-width:0}
+.research-opportunity-card .school-card-identity h3{font-size:19px;line-height:1.3;margin:0 0 5px;color:#25291f}
+.research-opportunity-card .school-listing-provider{margin:0}
+.research-opportunity-card .school-listing-summary{margin:0 0 3px;color:#65695f}
+.research-opportunity-card .school-card-open{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:8px;color:#485c37;font-size:12px;font-weight:750}
+.research-opportunity-card .school-card-open span{width:21px;height:21px;border:1px solid #aab596;border-radius:50%;display:grid;place-items:center;font-size:14px}
+.research-opportunity-card[open] .school-card-open span{transform:rotate(45deg)}
+.research-opportunity-card .ug-provider-item-details{margin-top:18px;padding:16px 0 0;border-top:1px solid #e7e4db;background:#fff}
+.research-opportunity-card .ug-provider-item-overview{color:#65695f}
+.research-opportunity-card .ug-provider-detail-section{background:#f5f5ef;border-color:#e7e4db}
+.research-opportunity-card .ug-provider-detail-section h4{color:#53613f}
+.research-opportunity-card .ug-provider-detail-section li{color:#454a40}
+.research-opportunity-card .ug-provider-facts>div{background:#f5f5ef;border-color:#e7e4db}
+.research-opportunity-card .ug-provider-facts small{color:#6d745e}
+.research-opportunity-card .ug-provider-facts strong{color:#454a40}
+.research-opportunity-card .ug-provider-item-foot{background:#fbf7eb;border-color:#e6dcc0}
+.research-opportunity-card .ug-provider-item-foot span:first-child{color:#7b6428}
+.research-opportunity-card .ug-provider-item-foot span:last-child,.research-opportunity-card .ug-provider-item-foot p{color:#655b42}
+.research-opportunity-card .ug-provider-item-foot a{color:#485c37}
+@media(max-width:800px){.ug-provider-groups:has(.research-opportunity-card){grid-template-columns:1fr}}
+@media(max-width:520px){.research-opportunity-card{padding:17px}.research-opportunity-card .school-card-identity h3{font-size:17px}.research-opportunity-card .ug-provider-facts{grid-template-columns:1fr}}
