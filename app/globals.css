@@ -344,3 +344,70 @@
 .research-opportunity-card .ug-provider-item-foot a{color:#485c37}
 @media(max-width:800px){.ug-provider-groups:has(.research-opportunity-card){grid-template-columns:1fr}}
 @media(max-width:520px){.research-opportunity-card{padding:17px}.research-opportunity-card .school-card-identity h3{font-size:17px}.research-opportunity-card .ug-provider-facts{grid-template-columns:1fr}}
+
+
+/* High-contrast scholarship cards across School, Intermediate, Diploma, UG, PG and Research sections. */
+.school-listing-card{
+  background:linear-gradient(145deg,#1d241a 0%,#171d14 100%)!important;
+  border:1px solid #3a4630!important;
+  border-radius:18px!important;
+  color:#f3f5eb!important;
+  padding:27px 30px!important;
+}
+.school-listing-card h3{color:#f5f6ef!important;font-size:clamp(21px,1.7vw,25px)!important;font-weight:900!important;line-height:1.28!important;letter-spacing:-.45px!important}
+.school-listing-provider{color:#bdc7ad!important;font-size:14px!important;font-weight:750!important;line-height:1.55!important}
+.school-listing-summary{color:#e0e5d8!important;font-size:15px!important;font-weight:600!important;line-height:1.75!important}
+.school-listing-meta{color:#cbd4bd!important;font-size:13px!important;font-weight:750!important;line-height:1.6!important}
+.school-card-open{color:#d8e9a7!important;font-size:14px!important;font-weight:900!important}
+.school-year{color:#b7c1aa!important;font-size:13px!important;font-weight:800!important}
+.school-status{font-size:12px!important;font-weight:900!important}
+.school-provider-logo{background:#f4f5ec!important}
+.school-listing-card-top{margin-bottom:20px}
+.school-card-identity{gap:16px!important}
+.school-listing-card-link:hover .school-listing-card{border-color:#a7bc72!important;box-shadow:0 15px 35px #0005!important;transform:translateY(-2px)}
+.school-listing-card{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.school-listing-state,.school-catalogue-note{font-size:14px!important;font-weight:600!important;line-height:1.75!important}
+@media(max-width:600px){
+ .school-listing-card{padding:21px!important}
+ .school-listing-card h3{font-size:20px!important}
+ .school-listing-provider{font-size:13px!important}
+ .school-listing-summary{font-size:14px!important}
+ .school-listing-meta{font-size:12px!important}
+ .school-card-open{font-size:13px!important}
+}
+
+/* Research & PhD cards use the exact dark scholarship-card treatment, not pale/white accordion panels. */
+.ug-provider-groups:has(.research-opportunity-card){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;align-items:stretch!important}
+.research-opportunity-card{min-width:0!important;background:linear-gradient(145deg,#1d241a 0%,#171d14 100%)!important;border:1px solid #3a4630!important;border-radius:18px!important;color:#f3f5eb!important;padding:27px 30px!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+.research-opportunity-card[open]{border-color:#a7bc72!important;box-shadow:0 15px 35px #0005!important}
+.research-opportunity-card>summary{list-style:none!important;cursor:pointer;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:15px!important;padding:0!important}
+.research-opportunity-card>summary::-webkit-details-marker{display:none}
+.research-opportunity-card .school-listing-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 5px}
+.research-opportunity-card .school-card-identity{display:flex;align-items:center;gap:16px}
+.research-opportunity-card .school-card-identity>div{min-width:0}
+.research-opportunity-card .school-card-identity h3{color:#f5f6ef!important;font-size:clamp(21px,1.7vw,25px)!important;font-weight:900!important;line-height:1.28!important;margin:0 0 6px!important}
+.research-opportunity-card .school-listing-provider{color:#bdc7ad!important;font-size:14px!important;font-weight:750!important}
+.research-opportunity-card .school-listing-summary{color:#e0e5d8!important;font-size:15px!important;font-weight:600!important;line-height:1.75!important;margin:0!important}
+.research-opportunity-card .school-card-open{color:#d8e9a7!important;font-size:14px!important;font-weight:900!important;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff20;padding-top:16px;margin-top:auto}
+.research-opportunity-card .school-card-open span{width:25px;height:25px;border:1px solid #71864f;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.research-opportunity-card[open] .school-card-open span{transform:rotate(45deg)}
+.research-opportunity-card .ug-provider-item-details{margin-top:20px;padding:18px 0 0;border-top:1px solid #ffffff24;background:transparent!important}
+.research-opportunity-card .ug-provider-item-overview{color:#e0e5d8!important;font-size:15px!important;font-weight:600!important;line-height:1.75!important}
+.research-opportunity-card .ug-provider-detail-section{background:#11160f!important;border:1px solid #39452f!important;border-radius:11px!important;padding:17px!important}
+.research-opportunity-card .ug-provider-detail-section h4{color:#d8e9a7!important;font-size:15px!important;font-weight:900!important}
+.research-opportunity-card .ug-provider-detail-section li{color:#e3e8dc!important;font-size:14px!important;font-weight:600!important;line-height:1.75!important}
+.research-opportunity-card .ug-provider-facts>div{background:#11160f!important;border:1px solid #39452f!important}
+.research-opportunity-card .ug-provider-facts small{color:#c2d49a!important;font-size:12px!important;font-weight:800!important}
+.research-opportunity-card .ug-provider-facts strong{color:#f0f2e9!important;font-size:14px!important;font-weight:700!important;line-height:1.7!important}
+.research-opportunity-card .ug-provider-item-foot{background:#25291c!important;border:1px solid #5b5d37!important;border-radius:10px!important;padding:15px!important}
+.research-opportunity-card .ug-provider-item-foot span:first-child{color:#e2eba9!important;font-size:12px!important;font-weight:900!important}
+.research-opportunity-card .ug-provider-item-foot span:last-child,.research-opportunity-card .ug-provider-item-foot p{color:#e1e2d4!important;font-size:13px!important;font-weight:600!important;line-height:1.7!important}
+.research-opportunity-card .ug-provider-item-foot a{color:#d8e9a7!important;font-size:13px!important;font-weight:900!important}
+@media(max-width:800px){.ug-provider-groups:has(.research-opportunity-card){grid-template-columns:1fr!important}}
+@media(max-width:600px){
+ .research-opportunity-card{padding:21px!important}
+ .research-opportunity-card .school-card-identity h3{font-size:20px!important}
+ .research-opportunity-card .school-listing-provider{font-size:13px!important}
+ .research-opportunity-card .school-listing-summary{font-size:14px!important}
+ .research-opportunity-card .ug-provider-detail-section li{font-size:13px!important}
+}
