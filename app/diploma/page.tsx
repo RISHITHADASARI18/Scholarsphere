@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import LevelScholarshipListings from "@/components/level-scholarship-listings";
 import { ArrowLeft, ArrowRight, GraduationCap, Building2, Landmark, HeartHandshake, Search, ShieldCheck, Wallet, Award, Wrench, Factory, BookOpen } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Diploma & Polytechnic Scholarships",
+  description:
+    "Explore scholarship and education-funding information for diploma, polytechnic, and vocational students across India from government, corporate, and foundation providers.",
+  path: "/diploma",
+});
 
 const support = [
   { icon: Wallet, title: "Fee and study support", text: "Scholarships may help with tuition, examination fees, tools, equipment, books or other course expenses." },

@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import LevelScholarshipListings from "@/components/level-scholarship-listings";
 import UndergraduateProviderCatalogue from "@/components/undergraduate-provider-catalogue";
 import { ArrowLeft, ArrowRight, GraduationCap, Building2, Landmark, HeartHandshake, Search, ShieldCheck, Wallet, Award, FlaskConical, Globe, BriefcaseBusiness } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Undergraduate Scholarships",
+  description:
+    "Discover scholarships for bachelor’s degree students across India from government programmes, companies, universities, and foundations. Confirm rules on official sources.",
+  path: "/undergraduate",
+});
 
 const support = [
  {icon:Wallet,title:"Tuition and living-cost support",text:"Scholarships may contribute towards tuition, accommodation, books, devices or other approved study expenses."},

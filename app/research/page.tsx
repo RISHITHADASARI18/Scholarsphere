@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import LevelScholarshipListings from "@/components/level-scholarship-listings";
 import ResearchPhdProviderCatalogue from "@/components/research-phd-provider-catalogue";
 import { ArrowLeft, ArrowRight, BookOpen, GraduationCap, Landmark, HeartHandshake, Search, ShieldCheck, Microscope, Award, Globe2 } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Research Funding & PhD Fellowships",
+  description:
+    "Explore PhD scholarships, research fellowships, grants, and academic funding pathways in India. Confirm current calls and eligibility with official funding bodies.",
+  path: "/research",
+});
 
 const supportTypes = [
   { icon: Microscope, title: "Research fellowships", text: "Some programmes provide financial support for doctoral research, projects or approved research activities." },
