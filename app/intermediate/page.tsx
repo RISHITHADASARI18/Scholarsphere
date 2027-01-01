@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import LevelScholarshipListings from "@/components/level-scholarship-listings";
 import { ArrowLeft, ArrowRight, BookOpen, GraduationCap, Landmark, HeartHandshake, Search, ShieldCheck, Wallet, Award, Users } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Intermediate Scholarships (Classes 11–12)",
+  description:
+    "Discover scholarship opportunities for Classes 11 and 12 students across Science, Commerce, and Humanities in India. Confirm details on official provider websites.",
+  path: "/intermediate",
+});
 
 const supportTypes = [
   { icon: Wallet, title: "Financial assistance", text: "Some programmes support tuition fees, study materials, examination costs or other education-related expenses." },

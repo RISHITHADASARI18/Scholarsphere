@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ShieldCheck, FileCheck2, Clock3, Archive, Settings2 } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Admin Workspace",
+  description: "Read-only preview of the ScholarSphere content-management workspace.",
+  noIndex: true,
+});
 
 const cards = [
   { label: "Published listings", icon: FileCheck2 },

@@ -1,6 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import SchoolListings from "./school-listings";
 import { ArrowLeft, ArrowRight, BookOpen, GraduationCap, Landmark, HeartHandshake, Search, ShieldCheck, Wallet, Award, Users } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "School Scholarships (Classes 1–10)",
+  description:
+    "Explore scholarships and education support for school students in Classes 1–10 across India. Review eligibility details and continue to official provider websites.",
+  path: "/school",
+});
 
 const supportTypes = [
   { icon: Wallet, title: "Financial assistance", text: "Some programmes help with tuition fees, school expenses, learning materials or other education-related costs." },

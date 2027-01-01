@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Search, ShieldCheck, SlidersHorizontal, GraduationCap, MapPin, ExternalLink } from "lucide-react";
 import schoolSeed from "@/data/scholarships/school-seed.json";
@@ -8,9 +9,26 @@ import postgraduateSeed from "@/data/scholarships/postgraduate-seed.json";
 import researchSeed from "@/data/scholarships/research-seed.json";
 import additionalCatalogueSeed from "@/data/scholarships/additional-catalogue-seed.json";
 import { INDIAN_STATES_AND_UTS } from "@/lib/states";
+import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 type Props={searchParams:Promise<Record<string,string|undefined>>};
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const p = await searchParams;
+  const hasFilters = Object.values(p).some(Boolean);
+  const title = p.level ? `${p.level} Scholarships Directory` : "Scholarship Directory";
+  const description =
+    "Search scholarships across India by education level, state or union territory, provider, and eligibility. Every listing links to its official provider source.";
+  if (hasFilters) {
+    return {
+      ...buildPageMetadata({ title, description, path: "/scholarships" }),
+      alternates: { canonical: absoluteUrl("/scholarships") },
+      robots: { index: false, follow: true },
+    };
+  }
+  return buildPageMetadata({ title, description, path: "/scholarships" });
+}
 const filters=[["level","Education level",["School","Intermediate","Diploma","Undergraduate","Postgraduate","Research"]],["provider","Provider",["Government","Corporate","Foundations & NGOs","Universities","Industry"]],["state","State",INDIAN_STATES_AND_UTS],["type","Scholarship type",["Pure merit","Merit-based","Need-based","Means-cum-merit","Research fellowship","Fee waiver"]],["gender","Gender eligibility",["All","Women","Men"]],["status","Application status",["Open","Opening soon","Closed","Confirm with provider"]]] as const;
 const staticCatalogue=[...new Map([...schoolSeed,...intermediateSeed,...diplomaSeed,...undergraduateSeed,...postgraduateSeed,...researchSeed,...additionalCatalogueSeed].filter(item=>(item.published&&item.verificationStatus==="verified")||(item.verificationStatus==="needs_review"&&additionalCatalogueSeed.some(lead=>lead.slug===item.slug))).map(item=>[item.slug,item])).values()];
 export default async function ScholarshipsPage({searchParams}:Props){

@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import LevelScholarshipListings from "@/components/level-scholarship-listings";
 import PostgraduateProviderCatalogue from "@/components/postgraduate-provider-catalogue";
 import ResearchPhdProviderCatalogue from "@/components/research-phd-provider-catalogue";
 import { ArrowLeft, ArrowRight, BookOpen, GraduationCap, Landmark, HeartHandshake, Search, ShieldCheck, Wallet, Award, Users } from "lucide-react";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Postgraduate Scholarships",
+  description:
+    "Explore scholarship information for master’s degrees and advanced postgraduate programmes across India. Compare eligibility and apply directly through official providers.",
+  path: "/postgraduate",
+});
 
 const supportTypes = [
   { icon: Wallet, title: "Tuition & fee support", text: "Scholarships may help with tuition, academic fees, living costs or other approved study expenses." },
