@@ -39,14 +39,14 @@ export default function ProviderPage() {
       <div className="form-grid">
         <label>Organisation name<input name="organisationName" required maxLength={180} placeholder="Official organisation name"/></label>
         <label>Contact person<input name="contactPerson" required maxLength={120} placeholder="Full name"/></label>
-        <label>Official contact email<input name="officialEmail" type="email" required maxLength={254} placeholder="name@organisation.org"/></label>
+        <label>Official contact email<input name="officialEmail" type="email" required maxLength={254} placeholder="scholarships@organisation.org"/></label>
         <label>Scholarship / programme name<input name="programmeName" required maxLength={180} placeholder="Programme title"/></label>
         <label className="form-wide">Official programme URL<input name="officialProgrammeUrl" type="url" required maxLength={2048} placeholder="https://..."/></label>
         <label className="form-wide">Short description<textarea name="description" required maxLength={2000} rows={4} placeholder="Who is this opportunity intended for?"/></label>
       </div>
       {error && <p role="alert" className="form-small">{error}</p>}
+      <p className="form-small">We use these details only to review your scholarship or programme suggestion and may contact you at the official email address to verify programme information. Submissions are not published automatically. Pending submissions are reviewed within 30 days and stale pending submissions are deleted after 180 days. Rejected submissions are deleted 90 days after the decision date. Duplicate submissions are deleted 30 days after duplicate confirmation. Approved submissions are deleted 90 days after publication or post-publication follow-up. Please use an official or role-based email where possible, and do not include student documents or unnecessary personal information.</p>
       <button className="form-submit" disabled={busy}>{busy ? "Submitting…" : "Submit for review"} <ArrowRight size={17}/></button>
-      <p className="form-small">Submissions are stored for review only. Do not include student documents or sensitive personal information.</p>
     </form>}
     <div className="form-trust"><ShieldCheck size={18}/> Listings are reviewed before publication. Student applications and documents are not collected.</div>
   </main>;
