@@ -5,6 +5,35 @@ export const runtime = "nodejs";
 
 const MAX_LENGTH = 5000;
 
+function getSafeErrorMetadata(error: unknown): {
+  errorName: string;
+  sqlState?: string;
+} {
+  const errorName =
+    error instanceof Error
+      ? error.name
+      : typeof error === "object" &&
+          error !== null &&
+          "name" in error &&
+          typeof error.name === "string"
+        ? error.name
+        : "UnknownError";
+
+  const code =
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    typeof error.code === "string" &&
+    /^[A-Z0-9]{5}$/.test(error.code)
+      ? error.code
+      : undefined;
+
+  return {
+    errorName,
+    ...(code ? { sqlState: code } : {}),
+  };
+}
+
 export async function POST(request: NextRequest) {
   const db = getDb();
   if (!db) {
@@ -53,7 +82,7 @@ export async function POST(request: NextRequest) {
     `;
     return NextResponse.json({ success: true, message: "Your programme suggestion was received and is awaiting review." }, { status: 201 });
   } catch (error) {
-    console.error("Provider submission failed", error);
+    console.error("Provider submission failed", getSafeErrorMetadata(error));
     return NextResponse.json({ error: "SUBMISSION_FAILED", message: "We could not save your submission. Please try again later." }, { status: 500 });
   }
 }

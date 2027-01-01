@@ -39,14 +39,14 @@ export default function ProviderPage() {
       <div className="form-grid">
         <label>Organisation name<input name="organisationName" required maxLength={180} placeholder="Official organisation name"/></label>
         <label>Contact person<input name="contactPerson" required maxLength={120} placeholder="Full name"/></label>
-        <label>Official contact email<input name="officialEmail" type="email" required maxLength={254} placeholder="name@organisation.org"/></label>
+        <label>Official contact email<input name="officialEmail" type="email" required maxLength={254} placeholder="scholarships@organisation.org"/></label>
         <label>Scholarship / programme name<input name="programmeName" required maxLength={180} placeholder="Programme title"/></label>
         <label className="form-wide">Official programme URL<input name="officialProgrammeUrl" type="url" required maxLength={2048} placeholder="https://..."/></label>
         <label className="form-wide">Short description<textarea name="description" required maxLength={2000} rows={4} placeholder="Who is this opportunity intended for?"/></label>
       </div>
       {error && <p role="alert" className="form-small">{error}</p>}
+      <p className="form-small">We use these details only to review your scholarship or programme suggestion and may contact you at the official email address to verify programme information. Submissions are not published automatically. Submission records are kept only while needed for review and follow-up, then deleted under the administrator retention process. Please use an official or role-based email where possible, and do not include student documents or unnecessary personal information.</p>
       <button className="form-submit" disabled={busy}>{busy ? "Submitting…" : "Submit for review"} <ArrowRight size={17}/></button>
-      <p className="form-small">Submissions are stored for review only. Do not include student documents or sensitive personal information.</p>
     </form>}
     <div className="form-trust"><ShieldCheck size={18}/> Listings are reviewed before publication. Student applications and documents are not collected.</div>
   </main>;
