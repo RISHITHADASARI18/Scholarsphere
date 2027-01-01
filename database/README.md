@@ -51,33 +51,38 @@ Provider suggestions are saved in `provider_submissions` with `review_status='pe
 - Encourage official or role-based email addresses where possible.
 
 ### Current schema limitations
-- `provider_submissions` currently stores only `created_at` (`TIMESTAMPTZ NOT NULL DEFAULT NOW()`). It does **not** have `reviewed_at`, `decision_at`, or `updated_at`.
-- Because no decision timestamp exists, exact post-decision retention timing cannot currently be calculated from the database alone.
-- Until a future migration adds a decision timestamp (such as `reviewed_at`), use `created_at` as a conservative fallback for manual cleanup, and record decision dates externally (without personal data) if precise post-decision timing is needed.
+- `provider_submissions` currently stores only `created_at` (`TIMESTAMPTZ NOT NULL DEFAULT NOW()`). It does **not** have `reviewed_at`, `decision_at`, `updated_at`, duplicate confirmation timestamps, or publication/follow-up timestamps.
+- Because those timestamps do not exist, exact post-decision, post-confirmation, and post-publication retention timing cannot currently be calculated from the database alone.
+- Until a future migration adds decision, duplicate confirmation/status, and publication/follow-up fields, record those dates externally (without personal data) where exact timing is needed, and use `created_at` only as a conservative manual fallback.
 - `review_status` currently allows only `'pending'`, `'approved'`, and `'rejected'`. There is **no** `'duplicate'` status in the schema. Until a future migration adds one, handle duplicates operationally as `'rejected'` and then delete them.
-- There is currently no automated purge job or cron cleanup. Retention and deletion are manual administrator tasks; do not claim automated post-decision deletion.
+- There is currently no automated purge job or cron cleanup. Retention and deletion are manual administrator tasks; do not claim automated deletion exists.
 
-### Retention and deletion rules (recommended defaults)
-> The durations below are **recommended example defaults pending maintainer approval**, not legal requirements.
+### Retention and deletion rules (final operational policy)
+> The durations below are the **final operational defaults** for ScholarSphere administrator handling, **not** legal requirements.
 
 - **Pending (`review_status = 'pending'`)**
   - Target initial review within **30 days**.
-  - If unanswered or stale, review or delete after **90–180 days**.
-  - **Recommended default:** delete stale pending rows **180 days** from `created_at`, unless the maintainer chooses a shorter period.
+  - Delete stale pending submissions **180 days** from `created_at` (final operational default).
+  - **Current manual fallback:** `created_at` directly matches submission age.
 - **Rejected (`review_status = 'rejected'`)**
-  - Delete **30–90 days** after the decision date.
-  - **Recommended default:** **90 days** for brief follow-up or dispute checks. Obvious spam or invalid submissions may be deleted sooner.
+  - Delete **90 days** after the decision/rejection date (final operational default).
+  - **Current schema limitation:** no `reviewed_at` or `decision_at` column exists today. Do not claim exact decision-date cleanup exists in the database.
+  - **Current manual fallback:** record the decision date externally without personal data. If an external decision date is unavailable, use `created_at + 90 days` as a conservative fallback (not exact).
 - **Duplicate (no dedicated DB status yet)**
-  - Record operationally as `'rejected'`, then delete.
-  - **Recommended default:** delete **30 days** after confirmation, or immediately when clearly spam or an exact duplicate.
+  - Delete **30 days** after duplicate confirmation (final operational default).
+  - **Current schema limitation:** no `'duplicate'` status and no duplicate confirmation timestamp exist today.
+  - **Current manual fallback:** handle duplicates operationally as `'rejected'` and record the confirmation date externally without personal data. If unavailable, use `created_at + 30 days` as a conservative fallback (not exact).
 - **Approved (`review_status = 'approved'`)**
-  - **Recommended default:** hard-delete **90 days** after publication or post-publication follow-up, whichever is later (or sooner if no follow-up is needed).
+  - Delete **90 days** after publication or post-publication follow-up, whichever is later (final operational default). If no follow-up is needed, deletion may happen sooner.
+  - **Current schema limitation:** no publication or follow-up timestamp exists today.
+  - **Current manual fallback:** record the publication/follow-up date externally without personal data. If unavailable, use `created_at + 90 days` as a conservative fallback (not exact).
   - Do not retain the original `provider_submissions` row indefinitely merely because the programme was approved.
   - Approved programme metadata belongs in `scholarships` and `scholarship_sources`, not in `provider_submissions`.
   - `contact_person` and `official_email` should not remain indefinitely in `provider_submissions` after approval.
+- **Future migration / follow-up:** a future schema migration may add `reviewed_at`/`decision_at`, a `'duplicate'` status and confirmation timestamp, and a publication/follow-up timestamp to support exact post-decision tracking.
 
 ### Approved submission handling
-- **Recommended default:** hard-delete the `provider_submissions` row after the approved post-publication grace period. Do not retain the full row indefinitely.
+- **Recommended default:** hard-delete the `provider_submissions` row after the 90-day post-publication/follow-up grace period. Do not retain the full row indefinitely.
 - Anonymization is an alternative only if the maintainer specifically needs historical submission counts or audit metrics.
 - In the current schema, `contact_person` and `official_email` are `NOT NULL`, so in-place anonymization would require a future migration to make them nullable or a separate redaction process.
 - Free-text `description` may also contain accidental personal information, so it would need to be cleared or deleted during anonymization.
@@ -86,17 +91,44 @@ Provider suggestions are saved in `provider_submissions` with `review_status='pe
 ### Manual deletion process
 1. Confirm access is restricted to authorised administrators, and do not export or record unnecessary personal data.
 2. Review each candidate row and confirm its status:
-   - **Pending:** verify against the official source; move to `approved` or `rejected`, or mark stale/spam rows for deletion.
-   - **Rejected:** confirm the rejection reason and check whether the retention period has elapsed.
-   - **Duplicate:** confirm it duplicates an existing submission or approved scholarship; mark operationally as `rejected` until a duplicate status exists, then delete after the duplicate retention period.
-   - **Approved:** confirm the programme exists in `scholarships`, official source history exists in `scholarship_sources`, publication/follow-up is complete, and the grace period has elapsed.
-3. Preview affected rows first with a `SELECT` checking non-PII fields (`id`, `review_status`, and `created_at`):
+   - **Pending:** verify against the official source; move to `approved` or `rejected`, or mark stale/spam rows for deletion after 180 days from `created_at`.
+   - **Rejected:** confirm the rejection reason and verify 90 days have elapsed since the decision date (or external/fallback cutoff).
+   - **Duplicate:** confirm it duplicates an existing submission or approved scholarship; mark operationally as `rejected` until a duplicate status exists, and verify 30 days have elapsed since duplicate confirmation (or external/fallback cutoff).
+   - **Approved:** confirm the programme exists in `scholarships`, official source history exists in `scholarship_sources`, publication/follow-up is complete, and 90 days have elapsed since publication/follow-up (or external/fallback cutoff).
+3. Preview affected rows first using separate `SELECT` queries checking non-PII fields (`id`, `review_status`, and `created_at`). Because `reviewed_at`/`decision_at`, duplicate confirmation dates, and publication/follow-up dates do not exist in the current schema, the `created_at`-based examples below are **preview-only current-schema conservative fallbacks**, not exact policy enforcement:
 
 ```sql
+-- Pending: stale pending preview (180 days from created_at).
 SELECT id, review_status, created_at
 FROM provider_submissions
-WHERE review_status IN ('pending', 'approved', 'rejected')
+WHERE review_status = 'pending'
   AND created_at < NOW() - INTERVAL '180 days'
+ORDER BY created_at ASC;
+
+-- Current-schema fallback only:
+-- exact decision date is unavailable.
+-- Use external decision date when available.
+SELECT id, review_status, created_at
+FROM provider_submissions
+WHERE review_status = 'rejected'
+  AND created_at < NOW() - INTERVAL '90 days'
+ORDER BY created_at ASC;
+
+-- Current-schema fallback only:
+-- duplicate confirmation date is unavailable.
+-- Operationally handled as rejected.
+SELECT id, review_status, created_at
+FROM provider_submissions
+WHERE review_status = 'rejected'
+  AND created_at < NOW() - INTERVAL '30 days'
+ORDER BY created_at ASC;
+
+-- Current-schema fallback only:
+-- publication/follow-up date is unavailable.
+SELECT id, review_status, created_at
+FROM provider_submissions
+WHERE review_status = 'approved'
+  AND created_at < NOW() - INTERVAL '90 days'
 ORDER BY created_at ASC;
 ```
 
@@ -116,7 +148,7 @@ WHERE id = '00000000-0000-0000-0000-000000000000'
 ### Logging and API safety
 - Never log request bodies, submitted field values, or raw error objects.
 - Never log `error.message`, `error.detail`, `error.parameters`, `error.query`, or `error.stack`.
-- `POST /api/providers/submit` logs only safe error metadata (`error.name` and an optional validated 5-character uppercase alphanumeric SQLSTATE `code`) and returns only static success or error messages.
+- `POST /api/providers/submit` logs only safe error metadata: an allowlisted `error.name` (`Error`, `SyntaxError`, `TypeError`, `NeonDbError`, `PostgresError`, `DatabaseError`, or `UnknownError` for any unexpected name) and an optional validated 5-character uppercase alphanumeric SQLSTATE `code`. It returns only static success or error messages.
 - Public API responses must never include `provider_submissions` rows. `GET /api/scholarships` does not read `provider_submissions`.
 - Submission data must not appear in public API responses or server logs.
 

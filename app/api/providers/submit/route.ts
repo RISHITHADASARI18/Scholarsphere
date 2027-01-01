@@ -5,19 +5,36 @@ export const runtime = "nodejs";
 
 const MAX_LENGTH = 5000;
 
+const SAFE_ERROR_NAMES = new Set([
+  "Error",
+  "SyntaxError",
+  "TypeError",
+  "NeonDbError",
+  "PostgresError",
+  "DatabaseError",
+  "UnknownError",
+]);
+
 function getSafeErrorMetadata(error: unknown): {
   errorName: string;
   sqlState?: string;
 } {
-  const errorName =
-    error instanceof Error
-      ? error.name
-      : typeof error === "object" &&
-          error !== null &&
-          "name" in error &&
-          typeof error.name === "string"
-        ? error.name
-        : "UnknownError";
+  let rawErrorName = "UnknownError";
+
+  if (error instanceof Error) {
+    rawErrorName = error.name;
+  } else if (
+    typeof error === "object" &&
+    error !== null &&
+    "name" in error &&
+    typeof error.name === "string"
+  ) {
+    rawErrorName = error.name;
+  }
+
+  const errorName = SAFE_ERROR_NAMES.has(rawErrorName)
+    ? rawErrorName
+    : "UnknownError";
 
   const code =
     typeof error === "object" &&
