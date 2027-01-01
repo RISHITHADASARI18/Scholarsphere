@@ -9,7 +9,7 @@ type Scholarship = {
   id:string; slug:string; name:string; provider:string; summary:string; benefits:string|null;
   grades:string[]; states:string[]; categories:string[]; applicationStatus:string;
   applicationDeadline:string|null; statusNote:string|null; officialApplicationUrl:string|null;
-  officialSourceUrl:string; academicYear:string; sourceLastCheckedAt:string;
+  officialSourceUrl?:string|null; academicYear:string; sourceLastCheckedAt:string;
 };
 const statusLabels:Record<string,string>={open:"Applications open",opening_soon:"Opening soon",closed:"Application closed",check_state_portal:"Check state portal",verify_on_provider:"Confirm with provider"};
 const providerDomains:[RegExp,string][]=[
